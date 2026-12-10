@@ -1,0 +1,36 @@
+machine SupplyDefault_flag /* Superposition. defaultedFlag is true exactly when the omitted argument has been supplied as the default dictionary. */
+
+refines SupplyDefault
+
+sees DictionaryDefault
+
+variables
+	phase
+	defaultedFlag
+
+invariants
+	@typing_phase phase∈Phase
+	@typing_flag defaultedFlag∈BOOL
+	@glue phase=defaulted⇔defaultedFlag=TRUE
+
+events
+	event INITIALISATION
+	then
+	@init_phase phase ≔ pending
+	@init_flag defaultedFlag ≔ FALSE
+	end
+
+	event supplyDefault
+	refines supplyDefault
+	any value omitted
+	where
+	@grd_phase phase=pending
+	@grd_value value∈DictionaryValue
+	@grd_omitted_type omitted∈BOOL
+	@grd_omitted omitted=TRUE
+	then
+	@act_phase phase ≔ defaulted
+	@act_flag defaultedFlag ≔ TRUE
+	end
+
+end

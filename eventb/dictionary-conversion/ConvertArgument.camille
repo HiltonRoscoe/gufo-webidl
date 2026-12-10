@@ -1,0 +1,28 @@
+machine ConvertArgument /* An operation converts a supplied dictionary argument once. The dictionary value stays distinct from the JavaScript object. */
+
+sees DictionaryConversion
+
+variables
+	phase
+
+invariants
+	@typing_phase phase∈Phase
+
+events
+	event INITIALISATION
+	then
+	@init_phase phase ≔ pending
+	end
+
+	event convert
+	any value omitted
+	where
+	@grd_phase phase=pending
+	@grd_value value∈DictionaryValue
+	@grd_omitted_type omitted∈BOOL
+	@grd_supplied omitted=FALSE
+	then
+	@act_phase phase ≔ converted
+	end
+
+end

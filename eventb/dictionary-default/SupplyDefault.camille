@@ -1,0 +1,28 @@
+machine SupplyDefault /* An omitted dictionary argument is the default dictionary value. That value is not the conversion of a supplied argument. */
+
+sees DictionaryDefault
+
+variables
+	phase
+
+invariants
+	@typing_phase phase∈Phase
+
+events
+	event INITIALISATION
+	then
+	@init_phase phase ≔ pending
+	end
+
+	event supplyDefault
+	any value omitted
+	where
+	@grd_phase phase=pending
+	@grd_value value∈DictionaryValue
+	@grd_omitted_type omitted∈BOOL
+	@grd_omitted omitted=TRUE
+	then
+	@act_phase phase ≔ defaulted
+	end
+
+end

@@ -1,0 +1,9 @@
+{
+  "title": "Web IDL",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "language": "language.ttl",
+    "definitions": "definitions.ttl",
+    "types": "types.ttl"
+  }
+}

@@ -1,0 +1,277 @@
+@prefix webidl: <https://hiltonroscoe.com/ns/gufo/webidl#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+# Definition kinds. Each kind is a higher-order type except the token classes
+# (platform object, dictionary value, attribute mode, invocation).
+# No owner axiom of DOM or HTML is reused. An interface is not an element.
+# A mixin is not an interface. A dictionary value is not a platform object.
+# This module owl:imports the spine only.
+
+skos:definition a owl:AnnotationProperty .
+dct:license a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/webidl#definitions> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/webidl#> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    dc:title "gUFO-Web IDL definitions"@en ;
+    rdfs:comment "Interfaces, mixins, dictionaries, namespaces, enumerations, callbacks, typedefs, members, and exceptions."@en .
+
+webidl:declares a owl:ObjectProperty ;
+    rdfs:domain webidl:IdlFragment ;
+    rdfs:range webidl:Definition ;
+    rdfs:label "declares"@en ;
+    skos:definition "Relates an IDL fragment to a definition the fragment states."@en .
+
+webidl:inherits a owl:ObjectProperty ;
+    rdfs:domain webidl:Interface ;
+    rdfs:range webidl:Interface ;
+    rdfs:label "inherits"@en ;
+    skos:definition "Relates an interface to the interface whose members it also has. Inheritance is not a subclass of a DOM node."@en .
+
+webidl:includes a owl:ObjectProperty ;
+    rdfs:domain webidl:Interface ;
+    rdfs:range webidl:InterfaceMixin ;
+    rdfs:label "includes"@en ;
+    skos:definition "Relates an interface to a mixin whose members are included into that interface. The mixin is not itself the interface."@en .
+
+webidl:Definition a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    rdfs:label "definition"@en ;
+    skos:definition "A named declaration in an IDL fragment: an interface, a mixin, a partial, a callback interface, a namespace, a dictionary, an enumeration, a callback function, a typedef, or a member."@en .
+
+webidl:Member a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Definition ;
+    rdfs:label "member"@en ;
+    skos:definition "A constant, attribute, or operation declared on an interface, a mixin, a callback interface, or a namespace."@en ;
+    cov:clauseNumber "idl-members" .
+
+webidl:Interface a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Definition ;
+    rdfs:label "interface"@en ;
+    skos:definition "A declaration of the members a platform object can exhibit. A specific interface is an individual of this class and a class of those objects."@en ;
+    cov:clauseNumber "idl-interfaces" ,
+        "idl-interface" ;
+    gufo:categorizes webidl:PlatformObject .
+
+webidl:InterfaceMixin a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Definition ;
+    rdfs:label "interface mixin"@en ;
+    skos:definition "A block of members included into one or more interfaces. An object does not implement a mixin by itself."@en ;
+    cov:clauseNumber "idl-interface-mixins" .
+
+webidl:Partial a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Definition ;
+    rdfs:label "partial"@en ;
+    skos:definition "An additional member block of one interface, mixin, dictionary, or namespace that is already declared."@en ;
+    cov:clauseNumber "using-mixins-and-partials" .
+
+webidl:CallbackInterface a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Definition ;
+    rdfs:label "callback interface"@en ;
+    skos:definition "A declaration of callback members a user object can exhibit. It is not an interface."@en ;
+    cov:clauseNumber "idl-callback-interfaces" ,
+        "idl-callback-interface" .
+
+webidl:Dictionary a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Definition ;
+    rdfs:label "dictionary"@en ;
+    skos:definition "A declaration of named members of a dictionary value. A dictionary is not an interface."@en ;
+    cov:clauseNumber "idl-dictionaries" ,
+        "idl-dictionary" ;
+    gufo:categorizes webidl:DictionaryValue .
+
+webidl:Namespace a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Definition ;
+    rdfs:label "namespace"@en ;
+    skos:definition "A declaration of members exposed as one namespace object. A namespace is not an interface."@en ;
+    cov:clauseNumber "idl-namespaces" ;
+    gufo:categorizes webidl:NamespaceObject .
+
+webidl:Enumeration a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Definition ;
+    rdfs:label "enumeration"@en ;
+    skos:definition "A closed set of string tokens. The enumeration is not an interface."@en ;
+    cov:clauseNumber "idl-enums" ,
+        "idl-enumeration" ;
+    gufo:categorizes webidl:EnumerationValue .
+
+webidl:CallbackFunction a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Definition ;
+    rdfs:label "callback function"@en ;
+    skos:definition "A declaration of a single function a caller can invoke."@en ;
+    cov:clauseNumber "idl-callback-functions" ,
+        "idl-callback-function" ;
+    gufo:categorizes webidl:CallbackInvocation .
+
+webidl:Typedef a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Definition ;
+    rdfs:label "typedef"@en ;
+    skos:definition "A name for a type that is already in the language. The typedef is not a new interface."@en ;
+    cov:clauseNumber "idl-typedefs" .
+
+webidl:PlatformObject a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "platform object"@en ;
+    skos:definition "An object that implements an interface. It is a functional complex of its attribute modes. It need not be a node in a document tree."@en ;
+    cov:clauseNumber "idl-objects" ;
+    owl:disjointWith webidl:DictionaryValue .
+
+webidl:DictionaryValue a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Collection ;
+    rdfs:label "dictionary value"@en ;
+    skos:definition "A collection of dictionary members. It is not a platform object."@en .
+
+webidl:NamespaceObject a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "namespace object"@en ;
+    skos:definition "The object that exposes the members of one namespace."@en .
+
+webidl:EnumerationValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "enumeration value"@en ;
+    skos:definition "One string token of an enumeration."@en .
+
+webidl:CallbackInvocation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "callback invocation"@en ;
+    skos:definition "An event in which a caller passes arguments to a callback function."@en .
+
+webidl:Attribute a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:label "attribute"@en ;
+    skos:definition "A mode that inheres in a platform object or a dictionary value. The declaration of that mode is a separate type."@en .
+
+webidl:AttributeDeclaration a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Member ;
+    rdfs:label "attribute declaration"@en ;
+    skos:definition "The declaration of an attribute. Each specific declaration categorizes the attribute modes of implementing objects."@en ;
+    cov:clauseNumber "idl-attributes" ;
+    gufo:categorizes webidl:Attribute .
+
+webidl:Operation a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Member ;
+    rdfs:label "operation"@en ;
+    skos:definition "The declaration of a behavior a platform object can carry out."@en ;
+    cov:clauseNumber "idl-operations" ;
+    gufo:categorizes webidl:OperationInvocation .
+
+webidl:OperationInvocation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "operation invocation"@en ;
+    skos:definition "An event in which a platform object carries out one declared operation."@en .
+
+webidl:Constant a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Member ;
+    rdfs:label "constant"@en ;
+    skos:definition "A named value declared on an interface or a namespace. The value is fixed for the declaration and is not a mode of each implementing object."@en ;
+    cov:clauseNumber "idl-constants" .
+
+webidl:Constructor a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Operation ;
+    rdfs:label "constructor"@en ;
+    skos:definition "An operation that returns a new platform object of the interface."@en ;
+    cov:clauseNumber "idl-constructors" .
+
+webidl:Stringifier a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Operation ;
+    rdfs:label "stringifier"@en ;
+    skos:definition "An operation or attribute that supplies the string form of a platform object."@en ;
+    cov:clauseNumber "idl-stringifiers" .
+
+webidl:ToJsonOperation a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Operation ;
+    rdfs:label "toJSON operation"@en ;
+    skos:definition "The operation that supplies a JSON form of a platform object. The operation is not itself a JSON document."@en ;
+    cov:clauseNumber "idl-tojson-operation" .
+
+webidl:SpecialOperation a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Operation ;
+    rdfs:label "special operation"@en ;
+    skos:definition "A declaration of indexed or named property behavior. It is not an ordinary named operation."@en ;
+    cov:clauseNumber "idl-special-operations" .
+
+webidl:IndexedProperty a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:SpecialOperation ;
+    rdfs:label "indexed property"@en ;
+    skos:definition "A special operation identified by an integer index."@en ;
+    cov:clauseNumber "idl-indexed-properties" .
+
+webidl:NamedProperty a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:SpecialOperation ;
+    rdfs:label "named property"@en ;
+    skos:definition "A special operation identified by a string name. The name is not an XML qualified name."@en ;
+    cov:clauseNumber "idl-named-properties" .
+
+webidl:StaticMember a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Member ;
+    rdfs:label "static member"@en ;
+    skos:definition "A member of the interface object rather than of each platform object."@en ;
+    cov:clauseNumber "idl-static-attributes-and-operations" .
+
+webidl:OverloadSet a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Collection ;
+    rdfs:label "overload set"@en ;
+    skos:definition "The collection of operations that share one identifier. The set is not a union type."@en ;
+    cov:clauseNumber "idl-overloading" ,
+        "idl-overloading-vs-union" .
+
+webidl:IterableDeclaration a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Member ;
+    rdfs:label "iterable declaration"@en ;
+    skos:definition "A declaration that a platform object can be iterated."@en ;
+    cov:clauseNumber "idl-iterable" .
+
+webidl:AsyncIterableDeclaration a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Member ;
+    rdfs:label "asynchronously iterable declaration"@en ;
+    skos:definition "A declaration that a platform object can be iterated asynchronously."@en ;
+    cov:clauseNumber "idl-async-iterable-declaration" .
+
+webidl:MaplikeDeclaration a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Member ;
+    rdfs:label "maplike declaration"@en ;
+    skos:definition "A declaration that a platform object exposes map behavior. The declaration is not an Infra map."@en ;
+    cov:clauseNumber "idl-maplike" .
+
+webidl:SetlikeDeclaration a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Member ;
+    rdfs:label "setlike declaration"@en ;
+    skos:definition "A declaration that a platform object exposes set behavior. The declaration is not an Infra set."@en ;
+    cov:clauseNumber "idl-setlike" .
+
+webidl:ExceptionInterface a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:Interface ;
+    rdfs:label "exception interface"@en ;
+    skos:definition "An interface whose objects represent failures. It is still an interface."@en ;
+    cov:clauseNumber "idl-exceptions" ,
+        "idl-DOMException-derived-interfaces" .
+
+webidl:ExceptionName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "exception name"@en ;
+    skos:definition "A string token allowed as the name of a base DOMException. A derived interface has its own name and is not one of these tokens."@en ;
+    cov:clauseNumber "idl-DOMException-error-names" .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( webidl:Interface webidl:InterfaceMixin webidl:CallbackInterface
+                webidl:Dictionary webidl:Namespace webidl:Enumeration
+                webidl:CallbackFunction webidl:Typedef webidl:Partial ) ] .
+
+webidl:DOMException a owl:Class , webidl:ExceptionInterface , gufo:SubKind ;
+    rdfs:subClassOf webidl:PlatformObject ;
+    rdfs:label "DOMException"@en ;
+    skos:definition "The interface of a platform object that represents a named failure. It is not a document node."@en ;
+    cov:clauseNumber "idl-DOMException" .
+
+webidl:QuotaExceededError a owl:Class , webidl:ExceptionInterface , gufo:SubKind ;
+    rdfs:subClassOf webidl:DOMException , webidl:PlatformObject ;
+    webidl:inherits webidl:DOMException ;
+    rdfs:label "quota exceeded error"@en ;
+    skos:definition "A DOMException interface for a quota failure, with optional quota and requested members. The interface is not the error-name token of the base table."@en ;
+    cov:clauseNumber "idl-DOMException-derived-predefineds" .

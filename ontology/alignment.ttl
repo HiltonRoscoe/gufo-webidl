@@ -1,0 +1,26 @@
+@prefix webidl: <https://hiltonroscoe.com/ns/gufo/webidl#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+dct:license a owl:AnnotationProperty .
+
+# Alignment module. markup:alignsWith is not declared here.
+# No triple is stated, because no construct of this language is the same idea
+# as a class of a cited ontology under different constraints.
+#
+# DOM Living Standard versus DOM Standard Review Draft, 15 June 2020, is T2.
+# A platform object is not a DOM node: the node is in a tree, and a platform
+# object need not be. An IDL attribute is not a DOM attribute node.
+# HTML Living Standard versus HTML5, 28 October 2014, is T2.
+# An interface is not an HTML element: the element has a content model.
+# Namespaces in XML 1.0 Third Edition is a non-normative reference of this
+# edition, so it is not an alignment and not an import.
+
+<https://hiltonroscoe.com/ns/gufo/webidl#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/webidl#> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    dc:title "gUFO-Web IDL alignment"@en ;
+    rdfs:comment "No alignsWith triple. The cited editions are not the same idea as these classes."@en .

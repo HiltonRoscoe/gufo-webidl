@@ -1,0 +1,70 @@
+@prefix webidl: <https://hiltonroscoe.com/ns/gufo/webidl#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+skos:definition a owl:AnnotationProperty .
+dct:license a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/webidl#model-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/webidl#> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    dc:title "gUFO-Web IDL examples"@en ;
+    rdfs:comment "One publication, one fragment, one interface, one mixin, one exception object, and one attribute mode. The mixin is not an interface."@en .
+
+webidl:webIdlStandard a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "Web IDL"@en ;
+    skos:definition "The living standard of 7 December 2026, revision 99ebca57cfef5f0e751c4171e46bff011b52278d. It is not a W3C Recommendation."@en ;
+    markup:defines webidl:webIdlLanguage .
+
+webidl:webIdlLanguage a webidl:WebIdl ;
+    rdfs:label "the Web IDL language"@en .
+
+webidl:sampleFragment a webidl:IdlFragment ;
+    rdfs:label "sample fragment"@en ;
+    webidl:declares webidl:DOMException , webidl:sampleInterface , webidl:sampleDictionary .
+
+webidl:sampleInterface a owl:Class , webidl:Interface , gufo:SubKind ;
+    rdfs:subClassOf webidl:PlatformObject ;
+    rdfs:label "sample interface"@en ;
+    skos:definition "An example interface that includes one mixin."@en ;
+    webidl:includes webidl:sampleMixin .
+
+webidl:sampleMixin a webidl:InterfaceMixin , owl:NamedIndividual ;
+    rdfs:label "sample mixin"@en ;
+    skos:definition "An example mixin. It is not an interface."@en .
+
+webidl:sampleDictionary a owl:Class , webidl:Dictionary , gufo:SubKind ;
+    rdfs:subClassOf webidl:DictionaryValue ;
+    rdfs:label "sample dictionary"@en ;
+    skos:definition "An example dictionary. Each value of that dictionary is a dictionary value."@en .
+
+webidl:sampleDictValue a webidl:sampleDictionary ;
+    rdfs:label "sample dictionary value"@en .
+
+webidl:sampleError a webidl:DOMException ;
+    rdfs:label "sample exception"@en .
+
+webidl:sampleQuota a webidl:Attribute ;
+    rdfs:label "sample quota attribute"@en ;
+    gufo:inheresIn webidl:sampleError .
+
+webidl:quotaDecl a owl:Class , webidl:AttributeDeclaration , gufo:SubKind ;
+    rdfs:subClassOf webidl:Attribute ;
+    rdfs:label "quota declaration"@en ;
+    skos:definition "The declaration of the quota attribute of a quota-exceeded error."@en .
+
+webidl:indexSizeErr a webidl:Constant , owl:NamedIndividual ;
+    rdfs:label "INDEX_SIZE_ERR"@en .
+
+webidl:sampleEnum a owl:Class , webidl:Enumeration , gufo:AbstractIndividualType ;
+    rdfs:subClassOf webidl:EnumerationValue ;
+    rdfs:label "sample enumeration"@en ;
+    skos:definition "An example enumeration. Each token of that enumeration is an enumeration value."@en .
+
+webidl:sampleEnumValue a webidl:sampleEnum , owl:NamedIndividual ;
+    rdfs:label "sample enumeration value"@en .

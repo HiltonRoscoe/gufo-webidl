@@ -1,0 +1,85 @@
+@prefix webidl: <https://hiltonroscoe.com/ns/gufo/webidl#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+# Reference rows, copied from the spine comment before these axioms.
+# T2 DOM Living Standard, modeled edition DOM Standard Review Draft, 15 June 2020.
+# Not an import. A platform object is not a DOM node: a node is in a tree.
+# T2 HTML Living Standard, modeled edition HTML5, W3C Recommendation, 28 October 2014.
+# Not an import. An interface is not an HTML element.
+# T4 ECMA-262, ECMA-402, IEEE-754 of 22 July 2019, Infra, and Perl 5.8.8 of February 2006.
+# No classes of those documents are declared in this namespace.
+# The JavaScript binding is webidl:JavaScriptBinding, not a class of ECMAScript.
+# This module owl:imports the spine only.
+
+skos:definition a owl:AnnotationProperty .
+dct:license a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/webidl#language> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/webidl#> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    dc:title "gUFO-Web IDL language"@en ;
+    rdfs:comment "The language, the fragment, the identifier, conformance, and the binding rule-set. No domain class of DOM, HTML, or ECMAScript."@en .
+
+webidl:WebIdl a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "Web IDL"@en ;
+    skos:definition "The interface definition language whose fragments declare the surface of a platform object and whose binding states how that surface is exposed to JavaScript."@en ;
+    cov:clauseNumber "idl" .
+
+webidl:IdlFragment a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "IDL fragment"@en ;
+    skos:definition "A written sequence of definitions. The fragment is the text. A definition inside it is not the fragment."@en ;
+    owl:disjointWith webidl:Interface .
+
+webidl:Identifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "identifier"@en ;
+    skos:definition "A name token of the language. The lexical rule is a regular language over Unicode and is not restated here as a class axiom."@en ;
+    cov:clauseNumber "idl-names" .
+
+webidl:Implementation a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "implementation"@en ;
+    skos:definition "A user agent that carries out this language."@en .
+
+webidl:ConformingImplementation a owl:Class , gufo:Role ;
+    rdfs:subClassOf webidl:Implementation ;
+    rdfs:label "conforming implementation"@en ;
+    skos:definition "An implementation in the role of satisfying the conformance rules of this standard."@en ;
+    cov:clauseNumber "conformance" .
+
+webidl:JavaScriptBinding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "JavaScript binding"@en ;
+    skos:definition "The rule-set that exposes an IDL construct in a JavaScript realm. It belongs to this language. It is not a class of the ECMAScript specification."@en ;
+    owl:disjointWith webidl:Interface .
+
+webidl:IdlConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "IDL constraint"@en ;
+    skos:definition "A rule of this language. The same rule applies to every fragment. The rule does not itself obtain or fail."@en .
+
+webidl:IdlViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "IDL violation"@en ;
+    skos:definition "A situation in which an IDL constraint fails of a fragment or of a binding."@en .
+
+webidl:Extensibility a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf webidl:IdlConstraint ;
+    rdfs:label "extensibility"@en ;
+    skos:definition "The rule that a host specification may add definitions and extended attributes without changing the classes already declared here."@en ;
+    cov:clauseNumber "extensibility" .
+
+webidl:CommonDefinition a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    rdfs:label "common definition"@en ;
+    skos:definition "A definition this standard states for every conforming implementation, rather than a definition a host specification invents."@en ;
+    cov:clauseNumber "common" .

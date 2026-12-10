@@ -1,0 +1,225 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix webidl: <https://hiltonroscoe.com/ns/gufo/webidl#> .
+
+# Behavioral sentences of the Web IDL Living Standard, 7 December 2026.
+# Not part of the reasoned ontology. The definitions document does not import
+# this vocabulary. Ontology text in this file is CC BY 4.0.
+
+<https://hiltonroscoe.com/ns/gufo/webidl#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    dc:title "Web IDL Event-B coverage"@en ;
+    rdfs:comment "Sentences with a closure in the definitions document. Leaves with no declaring class are recorded in README.md and have no row here."@en .
+
+# --- supplied dictionary argument (idl-dictionaries) ----------------------
+
+webidl:EventB-dictionary-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-dictionaries" ;
+    ebcov:status "context" ;
+    ebcov:subject webidl:DictionaryValue ;
+    ebcov:rodinComponent "DictionaryConversion.buc" ;
+    ebcov:rodinElement "DictionaryValue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/webidl#DictionaryValue; class: Classification; claim: carrier set. The set is the dictionary value an operation produces. It is not the JavaScript object the conversion reads."@en ;
+    rdfs:label "dictionary value carrier"@en .
+
+webidl:EventB-dictionary-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-dictionaries" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DictionaryConversion.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending converted. Axiom phases partitions Phase into pending and converted. The constants are machine state, not a second dictionary class."@en ;
+    rdfs:label "dictionary conversion phase"@en .
+
+webidl:EventB-dictionary-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-dictionaries" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DictionaryConversion.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending converted. The partition axiom names only those two constants."@en ;
+    rdfs:label "dictionary conversion partition"@en .
+
+webidl:EventB-convert a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-dictionaries" ;
+    ebcov:status "machine" ;
+    ebcov:subject webidl:DictionaryValue ;
+    ebcov:rodinComponent "ConvertArgument.bum" ;
+    ebcov:rodinElement "convert" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "value∈DictionaryValue" ;
+    ebcov:guard "omitted∈BOOL" ;
+    ebcov:guard "omitted=FALSE" ;
+    ebcov:action "phase ≔ converted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/webidl#OperationInvocation; carrier: https://hiltonroscoe.com/ns/gufo/webidl#DictionaryValue; class: Transition; claim: argument supplied, after one dictionary value. Clause 2.7 says an operation that accepts a dictionary converts the supplied value once. The witness stays a dictionary value, so the machine does not identify it with the JavaScript object."@en ;
+    rdfs:label "convert supplied dictionary"@en .
+
+webidl:EventB-convert-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-dictionaries" ;
+    ebcov:status "refinement" ;
+    ebcov:subject webidl:DictionaryValue ;
+    ebcov:rodinComponent "ConvertArgument_flag.bum" ;
+    ebcov:rodinElement "convert" ;
+    ebcov:refines "convert" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "value∈DictionaryValue" ;
+    ebcov:guard "omitted∈BOOL" ;
+    ebcov:guard "omitted=FALSE" ;
+    ebcov:action "phase ≔ converted" ;
+    ebcov:action "convertedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/webidl#OperationInvocation; carrier: https://hiltonroscoe.com/ns/gufo/webidl#DictionaryValue; class: Transition; claim: argument supplied, after one dictionary value. The concrete event sets the flag as the phase becomes converted."@en ;
+    rdfs:label "convert supplied dictionary refinement"@en .
+
+webidl:EventB-convert-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-dictionaries" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ConvertArgument_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals converted exactly when the flag is true. The flag is machine state, not a second dictionary class."@en ;
+    rdfs:label "dictionary conversion gluing invariant"@en .
+
+webidl:EventB-convert-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-dictionaries" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ConvertArgument_flag.bum" ;
+    ebcov:rodinElement "convertedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a converted dictionary argument. The variable is not a gUFO class."@en ;
+    rdfs:label "dictionary conversion flag"@en .
+
+# --- omitted dictionary argument (idl-operations) -------------------------
+
+webidl:EventB-default-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-operations" ;
+    ebcov:status "context" ;
+    ebcov:subject webidl:DictionaryValue ;
+    ebcov:rodinComponent "DictionaryDefault.buc" ;
+    ebcov:rodinElement "DictionaryValue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/webidl#DictionaryValue; class: Classification; claim: carrier set. The set is the default dictionary value. It is not the converted phase of a supplied argument."@en ;
+    rdfs:label "default dictionary carrier"@en .
+
+webidl:EventB-default-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-operations" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DictionaryDefault.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending defaulted. Axiom phases partitions Phase into pending and defaulted. The constants are machine state."@en ;
+    rdfs:label "dictionary default phase"@en .
+
+webidl:EventB-default-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-operations" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DictionaryDefault.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending defaulted. The partition axiom names only those two constants."@en ;
+    rdfs:label "dictionary default partition"@en .
+
+webidl:EventB-supply-default a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-operations" ;
+    ebcov:status "machine" ;
+    ebcov:subject webidl:DictionaryValue ;
+    ebcov:rodinComponent "SupplyDefault.bum" ;
+    ebcov:rodinElement "supplyDefault" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "value∈DictionaryValue" ;
+    ebcov:guard "omitted∈BOOL" ;
+    ebcov:guard "omitted=TRUE" ;
+    ebcov:action "phase ≔ defaulted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/webidl#OperationInvocation; carrier: https://hiltonroscoe.com/ns/gufo/webidl#DictionaryValue; class: Transition; claim: argument omitted, after the default dictionary value. Clause 2.5.3 says an omitted dictionary argument whose default is the empty dictionary is that default-initialized dictionary value. defaulted is not an after-value of webidl:EventB-convert, so this is not a refinement of that machine."@en ;
+    rdfs:label "supply default dictionary"@en .
+
+webidl:EventB-supply-default-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-operations" ;
+    ebcov:status "refinement" ;
+    ebcov:subject webidl:DictionaryValue ;
+    ebcov:rodinComponent "SupplyDefault_flag.bum" ;
+    ebcov:rodinElement "supplyDefault" ;
+    ebcov:refines "supplyDefault" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "value∈DictionaryValue" ;
+    ebcov:guard "omitted∈BOOL" ;
+    ebcov:guard "omitted=TRUE" ;
+    ebcov:action "phase ≔ defaulted" ;
+    ebcov:action "defaultedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/webidl#OperationInvocation; carrier: https://hiltonroscoe.com/ns/gufo/webidl#DictionaryValue; class: Transition; claim: argument omitted, after the default dictionary value. The concrete event sets the flag as the phase becomes defaulted."@en ;
+    rdfs:label "supply default dictionary refinement"@en .
+
+webidl:EventB-default-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-operations" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SupplyDefault_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals defaulted exactly when the flag is true. The flag is machine state."@en ;
+    rdfs:label "dictionary default gluing invariant"@en .
+
+webidl:EventB-default-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-operations" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SupplyDefault_flag.bum" ;
+    ebcov:rodinElement "defaultedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a defaulted dictionary argument. The variable is not a gUFO class."@en ;
+    rdfs:label "dictionary default flag"@en .
+
+# --- recorded: a closure exists, and the sentence is not a machine --------
+
+webidl:EventB-dictionary-return a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-dictionaries" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/webidl#OperationInvocation; carrier: none; class: Not imported; claim: not-imported. Clause 2.7 says returning a dictionary creates a new JavaScript object. That object is the value the return produces. The citation of ECMA-262 records no ontology, so there is no ontology IRI to name, and the object is not a carrier."@en ;
+    rdfs:label "dictionary return"@en .
+
+webidl:EventB-constructor-outcome a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-constructors" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/webidl#OperationInvocation; carrier: https://hiltonroscoe.com/ns/gufo/webidl#PlatformObject; class: Undetermined; claim: unresolved. Clause 2.5.4 says constructor steps must do nothing, initialize this, or throw. The edition gives those three outcomes and does not choose."@en ;
+    rdfs:label "constructor outcomes"@en .
+
+webidl:EventB-attribute-assignment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-attributes" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/webidl#Attribute; class: Undetermined; claim: unresolved. Clause 2.5.2 says assignment to a read-only attribute is disallowed, ignored, or reported as an exception, and that the choice is language-binding specific. The edition does not choose one after-state."@en ;
+    rdfs:label "read-only attribute assignment"@en .
+
+webidl:EventB-host-steps a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-operations" ;
+    ebcov:clauseNumber "idl-attributes" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/webidl#OperationInvocation; carrier: none; class: Undetermined; claim: unresolved. Clauses 2.5.2 and 2.5.3 tell a host specification how to introduce getter, setter, and method steps. This edition does not give those steps a single after-state."@en ;
+    rdfs:label "host getter setter and method steps"@en .
+
+webidl:EventB-domexception-assign a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-DOMException" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/webidl#OperationInvocation; carrier: https://hiltonroscoe.com/ns/gufo/webidl#DOMException; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/webidl#types. Clause 4.4 sets the exception's name and message. Those values are DOMString, declared in the types document. The definitions document, which declares DOMException, does not import that document."@en ;
+    rdfs:label "DOMException name and message"@en .
+
+webidl:EventB-exception-serialize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-DOMException" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/webidl#DOMException; class: Undetermined; claim: unresolved. Clause 4.4 says the serialized stack is an implementation-defined string. The edition does not choose that string."@en ;
+    rdfs:label "DOMException serialization"@en .
+
+webidl:EventB-quota-assign a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-DOMException-derived-predefineds" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/webidl#OperationInvocation; carrier: https://hiltonroscoe.com/ns/gufo/webidl#QuotaExceededError; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/webidl#types. The quota and requested values set on that exception are numeric types declared in the types document. The definitions document does not import that document."@en ;
+    rdfs:label "quota exceeded fields"@en .
+
+webidl:EventB-stringifier-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-stringifiers" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/webidl#OperationInvocation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/webidl#types. Clause 2.5.5 says a stringifier produces a DOMString or a USVString. Both are declared in the types document, which the definitions document does not import. The stringifier declaration stays a type."@en ;
+    rdfs:label "stringifier value"@en .
+
+webidl:EventB-indexed-binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-indexed-properties" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.5.6.1 says indexing outside the supported indices is language-binding specific. The edition does not choose that result. IndexedProperty stays the declaration type."@en ;
+    rdfs:label "indexed property outside the supported range"@en .
+
+webidl:EventB-named-binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "idl-named-properties" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.5.6.2 says indexing with a name that is not supported is language-binding specific. The edition does not choose that result. NamedProperty stays the declaration type."@en ;
+    rdfs:label "named property outside the supported names"@en .

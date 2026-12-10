@@ -1,0 +1,36 @@
+machine ConvertArgument_flag /* Superposition. convertedFlag is true exactly when the supplied argument has been converted. */
+
+refines ConvertArgument
+
+sees DictionaryConversion
+
+variables
+	phase
+	convertedFlag
+
+invariants
+	@typing_phase phase∈Phase
+	@typing_flag convertedFlag∈BOOL
+	@glue phase=converted⇔convertedFlag=TRUE
+
+events
+	event INITIALISATION
+	then
+	@init_phase phase ≔ pending
+	@init_flag convertedFlag ≔ FALSE
+	end
+
+	event convert
+	refines convert
+	any value omitted
+	where
+	@grd_phase phase=pending
+	@grd_value value∈DictionaryValue
+	@grd_omitted_type omitted∈BOOL
+	@grd_supplied omitted=FALSE
+	then
+	@act_phase phase ≔ converted
+	@act_flag convertedFlag ≔ TRUE
+	end
+
+end

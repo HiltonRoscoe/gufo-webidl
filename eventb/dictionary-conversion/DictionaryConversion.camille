@@ -1,0 +1,14 @@
+context DictionaryConversion /* DictionaryValue is the carrier. Phase is machine state. A JavaScript object is not a member of DictionaryValue. */
+
+sets
+	DictionaryValue
+	Phase
+
+constants
+	pending
+	converted
+
+axioms
+	@phases partition(Phase,{pending},{converted})
+
+end

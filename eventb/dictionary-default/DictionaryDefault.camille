@@ -1,0 +1,14 @@
+context DictionaryDefault /* DictionaryValue is the carrier. Phase is machine state. defaulted is not the converted phase of a supplied argument. */
+
+sets
+	DictionaryValue
+	Phase
+
+constants
+	pending
+	defaulted
+
+axioms
+	@phases partition(Phase,{pending},{defaulted})
+
+end

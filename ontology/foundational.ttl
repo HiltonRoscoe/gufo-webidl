@@ -1,0 +1,58 @@
+@prefix webidl: <https://hiltonroscoe.com/ns/gufo/webidl#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+dct:license a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/webidl#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    dc:title "gUFO-Web IDL spine"@en ;
+    rdfs:comment """
+        Web IDL Living Standard, 7 December 2026, revision 99ebca57cfef5f0e751c4171e46bff011b52278d.
+        Pinned file references/webidl-2026-12-07.html. The catalog track URL
+        https://heycam.github.io/webidl/ relocates to this living standard.
+        The 8 March 2016 Candidate Recommendation and the 15 September 2016
+        Proposed Recommendation are earlier family editions. This text does not
+        cite them. They are not imported.
+        gUFO and markup are the only imports. No domain class is declared on this spine.
+
+        DOM Living Standard. T2. Cited edition "DOM Living Standard".
+        Modeled edition "DOM Standard Review Draft, 15 June 2020" at
+        https://hiltonroscoe.com/ns/gufo/dom#. Not an import. Not a subclass.
+        A platform object is not a DOM node, because a node is in a tree.
+
+        HTML Living Standard. T2. Cited edition "HTML Living Standard".
+        Modeled edition "HTML5, W3C Recommendation, 28 October 2014" at
+        https://hiltonroscoe.com/ns/gufo/html#. Not an import. Not a subclass.
+        An interface is not an HTML element, because an element has a content model.
+
+        ECMAScript Language Specification. T4. No ontology. Not an import.
+        ECMAScript Internationalization API Specification. T4. No ontology.
+        IEEE Standard for Floating-Point Arithmetic, 22 July 2019. T4. No ontology.
+        Infra Living Standard. T4. No ontology. No Infra class is declared here.
+        Perl regular expressions (Perl 5.8.8), February 2006. T4. No ontology.
+        Namespaces in XML 1.0 Third Edition, 8 December 2009, is non-normative
+        in this edition. Not an import of https://hiltonroscoe.com/ns/gufo/xmlns#.
+
+        The citation-record module is ontology/references.ttl. This spine does
+        not import https://hiltonroscoe.com/ns/gufo/citation#.
+        markup:alignsWith is not declared here. The alignment module states no
+        triple, because none of these classes is the same idea as a class of a
+        cited ontology.
+        webidl:specQuote stays unused. Clause numbers use cov:clauseNumber.
+    """@en .
+
+webidl:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

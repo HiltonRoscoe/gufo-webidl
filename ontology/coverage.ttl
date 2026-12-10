@@ -1,0 +1,1230 @@
+@prefix webidl: <https://hiltonroscoe.com/ns/gufo/webidl#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/webidl#coverage> a owl:Ontology ;
+    dc:title "gUFO-Web IDL clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+
+webidl:Coverage-title a cov:ClauseCoverage ;
+    cov:clauseNumber "title" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section Web IDL is front matter, an index, a reference list, or a rights notice. It states no constraint on an IDL fragment or on a platform object." .
+
+webidl:Coverage-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section Abstract is front matter, an index, a reference list, or a rights notice. It states no constraint on an IDL fragment or on a platform object." .
+
+webidl:Coverage-contents a cov:ClauseCoverage ;
+    cov:clauseNumber "contents" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section Table of Contents is front matter, an index, a reference list, or a rights notice. It states no constraint on an IDL fragment or on a platform object." .
+
+webidl:Coverage-introduction a cov:ClauseCoverage ;
+    cov:clauseNumber "introduction" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 1.   Introduction is front matter, an index, a reference list, or a rights notice. It states no constraint on an IDL fragment or on a platform object." .
+
+webidl:Coverage-idl a cov:ClauseCoverage ;
+    cov:clauseNumber "idl" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:WebIdl .
+
+webidl:Coverage-idl-names a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-names" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Identifier .
+
+webidl:Coverage-idl-interfaces a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-interfaces" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Interface .
+
+webidl:Coverage-idl-interface-mixins a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-interface-mixins" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:InterfaceMixin .
+
+webidl:Coverage-using-mixins-and-partials a cov:ClauseCoverage ;
+    cov:clauseNumber "using-mixins-and-partials" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Partial .
+
+webidl:Coverage-idl-callback-interfaces a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-callback-interfaces" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:CallbackInterface .
+
+webidl:Coverage-idl-members a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-members" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Member .
+
+webidl:Coverage-idl-constants a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-constants" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Constant .
+
+webidl:Coverage-idl-attributes a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-attributes" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:AttributeDeclaration .
+
+webidl:Coverage-idl-operations a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-operations" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Operation .
+
+webidl:Coverage-idl-tojson-operation a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-tojson-operation" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:ToJsonOperation .
+
+webidl:Coverage-idl-constructors a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-constructors" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Constructor .
+
+webidl:Coverage-idl-stringifiers a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-stringifiers" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Stringifier .
+
+webidl:Coverage-idl-special-operations a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-special-operations" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:SpecialOperation .
+
+webidl:Coverage-idl-indexed-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-indexed-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:IndexedProperty .
+
+webidl:Coverage-idl-named-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-named-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:NamedProperty .
+
+webidl:Coverage-idl-static-attributes-and-operations a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-static-attributes-and-operations" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:StaticMember .
+
+webidl:Coverage-idl-overloading a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-overloading" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:OverloadSet .
+
+webidl:Coverage-idl-overloading-vs-union a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-overloading-vs-union" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:OverloadSet .
+
+webidl:Coverage-idl-iterable a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-iterable" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:IterableDeclaration .
+
+webidl:Coverage-idl-async-iterable-declaration a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-async-iterable-declaration" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:AsyncIterableDeclaration .
+
+webidl:Coverage-idl-maplike a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-maplike" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:MaplikeDeclaration .
+
+webidl:Coverage-idl-setlike a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-setlike" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:SetlikeDeclaration .
+
+webidl:Coverage-idl-namespaces a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-namespaces" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Namespace .
+
+webidl:Coverage-idl-dictionaries a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-dictionaries" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Dictionary .
+
+webidl:Coverage-idl-exceptions a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-exceptions" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:ExceptionInterface .
+
+webidl:Coverage-idl-DOMException-error-names a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-DOMException-error-names" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:ExceptionName .
+
+webidl:Coverage-idl-DOMException-derived-interfaces a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-DOMException-derived-interfaces" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:ExceptionInterface .
+
+webidl:Coverage-idl-DOMException-derived-predefineds a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-DOMException-derived-predefineds" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:QuotaExceededError .
+
+webidl:Coverage-idl-enums a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-enums" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Enumeration .
+
+webidl:Coverage-idl-callback-functions a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-callback-functions" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:CallbackFunction .
+
+webidl:Coverage-idl-typedefs a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-typedefs" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Typedef .
+
+webidl:Coverage-idl-objects a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-objects" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:PlatformObject .
+
+webidl:Coverage-idl-types a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-types" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:IdlType .
+
+webidl:Coverage-idl-any a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-any" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:anyType .
+
+webidl:Coverage-idl-undefined a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-undefined" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:undefinedType .
+
+webidl:Coverage-idl-boolean a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-boolean" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:booleanType .
+
+webidl:Coverage-idl-byte a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-byte" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:byte .
+
+webidl:Coverage-idl-octet a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-octet" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:octet .
+
+webidl:Coverage-idl-short a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-short" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:short .
+
+webidl:Coverage-idl-unsigned-short a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-unsigned-short" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:unsignedShort .
+
+webidl:Coverage-idl-long a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-long" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:long .
+
+webidl:Coverage-idl-unsigned-long a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-unsigned-long" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:unsignedLong .
+
+webidl:Coverage-idl-long-long a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-long-long" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:longLong .
+
+webidl:Coverage-idl-unsigned-long-long a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-unsigned-long-long" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:unsignedLongLong .
+
+webidl:Coverage-idl-float a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-float" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:float .
+
+webidl:Coverage-idl-unrestricted-float a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-unrestricted-float" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:unrestrictedFloat .
+
+webidl:Coverage-idl-double a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-double" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:double .
+
+webidl:Coverage-idl-unrestricted-double a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-unrestricted-double" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:unrestrictedDouble .
+
+webidl:Coverage-idl-bigint a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-bigint" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:bigintType .
+
+webidl:Coverage-idl-DOMString a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-DOMString" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:DOMString .
+
+webidl:Coverage-idl-ByteString a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-ByteString" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:ByteString .
+
+webidl:Coverage-idl-USVString a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-USVString" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:USVString .
+
+webidl:Coverage-idl-object a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-object" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:objectType .
+
+webidl:Coverage-idl-symbol a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-symbol" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:symbolType .
+
+webidl:Coverage-idl-interface a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-interface" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Interface .
+
+webidl:Coverage-idl-callback-interface a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-callback-interface" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:CallbackInterface .
+
+webidl:Coverage-idl-dictionary a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-dictionary" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Dictionary .
+
+webidl:Coverage-idl-enumeration a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-enumeration" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Enumeration .
+
+webidl:Coverage-idl-callback-function a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-callback-function" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:CallbackFunction .
+
+webidl:Coverage-idl-nullable-type a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-nullable-type" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:NullableType .
+
+webidl:Coverage-idl-sequence a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-sequence" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:SequenceType .
+
+webidl:Coverage-idl-async-iterable-type a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-async-iterable-type" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:AsyncSequenceType .
+
+webidl:Coverage-idl-record a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-record" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:RecordType .
+
+webidl:Coverage-ref-for-map-getting-the-valuesu2463 a cov:ClauseCoverage ;
+    cov:clauseNumber "ref-for-map-getting-the-values④" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:PromiseType .
+
+webidl:Coverage-idl-union a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-union" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:UnionType .
+
+webidl:Coverage-idl-annotated-types a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-annotated-types" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:AnnotatedType .
+
+webidl:Coverage-idl-buffer-source-types a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-buffer-source-types" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:BufferSourceType .
+
+webidl:Coverage-prod-BufferRelatedType a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-BufferRelatedType" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:FrozenArrayType .
+
+webidl:Coverage-ref-for-sequence-typeu2460u24ea a cov:ClauseCoverage ;
+    cov:clauseNumber "ref-for-sequence-type①⓪" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:ObservableArrayType .
+
+webidl:Coverage-idl-extended-attributes a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-extended-attributes" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:ExtendedAttribute .
+
+webidl:Coverage-javascript-binding a cov:ClauseCoverage ;
+    cov:clauseNumber "javascript-binding" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.     JavaScript binding states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-environment a cov:ClauseCoverage ;
+    cov:clauseNumber "js-environment" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.1.     JavaScript environment states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-type-mapping a cov:ClauseCoverage ;
+    cov:clauseNumber "js-type-mapping" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.     JavaScript type mapping states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-any a cov:ClauseCoverage ;
+    cov:clauseNumber "js-any" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.1.     any states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-undefined a cov:ClauseCoverage ;
+    cov:clauseNumber "js-undefined" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.2.           undefined states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-boolean a cov:ClauseCoverage ;
+    cov:clauseNumber "js-boolean" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.3.     boolean states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-integer-types a cov:ClauseCoverage ;
+    cov:clauseNumber "js-integer-types" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.4.     Integer types states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-byte a cov:ClauseCoverage ;
+    cov:clauseNumber "js-byte" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.4.1.     byte states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-octet a cov:ClauseCoverage ;
+    cov:clauseNumber "js-octet" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.4.2.     octet states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-short a cov:ClauseCoverage ;
+    cov:clauseNumber "js-short" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.4.3.     short states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-unsigned-short a cov:ClauseCoverage ;
+    cov:clauseNumber "js-unsigned-short" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.4.4.     unsigned short states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-long a cov:ClauseCoverage ;
+    cov:clauseNumber "js-long" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.4.5.     long states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-unsigned-long a cov:ClauseCoverage ;
+    cov:clauseNumber "js-unsigned-long" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.4.6.     unsigned long states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-long-long a cov:ClauseCoverage ;
+    cov:clauseNumber "js-long-long" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.4.7.     long long states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-unsigned-long-long a cov:ClauseCoverage ;
+    cov:clauseNumber "js-unsigned-long-long" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.4.8.     unsigned long long states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-integer-types-abstract-ops a cov:ClauseCoverage ;
+    cov:clauseNumber "js-integer-types-abstract-ops" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.4.9.     Abstract operations states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-float a cov:ClauseCoverage ;
+    cov:clauseNumber "js-float" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.5.     float states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-unrestricted-float a cov:ClauseCoverage ;
+    cov:clauseNumber "js-unrestricted-float" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.6.     unrestricted float states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-double a cov:ClauseCoverage ;
+    cov:clauseNumber "js-double" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.7.     double states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-unrestricted-double a cov:ClauseCoverage ;
+    cov:clauseNumber "js-unrestricted-double" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.8.     unrestricted double states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-bigint a cov:ClauseCoverage ;
+    cov:clauseNumber "js-bigint" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.9.     bigint states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-DOMString a cov:ClauseCoverage ;
+    cov:clauseNumber "js-DOMString" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.10.     DOMString states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-ByteString a cov:ClauseCoverage ;
+    cov:clauseNumber "js-ByteString" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.11.     ByteString states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-USVString a cov:ClauseCoverage ;
+    cov:clauseNumber "js-USVString" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.12.     USVString states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-object a cov:ClauseCoverage ;
+    cov:clauseNumber "js-object" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.13.     object states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-symbol a cov:ClauseCoverage ;
+    cov:clauseNumber "js-symbol" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.14.     symbol states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-interface a cov:ClauseCoverage ;
+    cov:clauseNumber "js-interface" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.15.     Interface types states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-callback-interface a cov:ClauseCoverage ;
+    cov:clauseNumber "js-callback-interface" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.16.     Callback interface types states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-dictionary a cov:ClauseCoverage ;
+    cov:clauseNumber "js-dictionary" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.17.     Dictionary types states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-enumeration a cov:ClauseCoverage ;
+    cov:clauseNumber "js-enumeration" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.18.     Enumeration types states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-callback-function a cov:ClauseCoverage ;
+    cov:clauseNumber "js-callback-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.19.     Callback function types states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-nullable-type a cov:ClauseCoverage ;
+    cov:clauseNumber "js-nullable-type" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.20.     Nullable types —  T ? states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-sequence a cov:ClauseCoverage ;
+    cov:clauseNumber "js-sequence" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.21.     Sequences — sequence< T > states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-create-sequence-from-iterable a cov:ClauseCoverage ;
+    cov:clauseNumber "create-sequence-from-iterable" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.21.1.   Creating a sequence from an iterable states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-async-iterable a cov:ClauseCoverage ;
+    cov:clauseNumber "js-async-iterable" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.22.   Async sequences — async_sequence< T > states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-async-sequence-iteration a cov:ClauseCoverage ;
+    cov:clauseNumber "js-async-sequence-iteration" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.22.1.   Iterating async sequences states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-record a cov:ClauseCoverage ;
+    cov:clauseNumber "js-record" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.23.     Records — record< K ,  V > states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-promise a cov:ClauseCoverage ;
+    cov:clauseNumber "js-promise" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.24.     Promise types — Promise< T > states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-promise-manipulation a cov:ClauseCoverage ;
+    cov:clauseNumber "js-promise-manipulation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.24.1.     Creating and manipulating Promises states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-promise-examples a cov:ClauseCoverage ;
+    cov:clauseNumber "js-promise-examples" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.24.2.     Examples states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-union a cov:ClauseCoverage ;
+    cov:clauseNumber "js-union" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.25.     Union types states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-buffer-source-types a cov:ClauseCoverage ;
+    cov:clauseNumber "js-buffer-source-types" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.26.     Buffer source types states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-frozen-array a cov:ClauseCoverage ;
+    cov:clauseNumber "js-frozen-array" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.27.     Frozen arrays — FrozenArray< T > states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-create-frozen-array-from-iterable a cov:ClauseCoverage ;
+    cov:clauseNumber "create-frozen-array-from-iterable" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.27.1.   Creating a frozen array from an iterable states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-observable-array a cov:ClauseCoverage ;
+    cov:clauseNumber "js-observable-array" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.2.28.     Observable arrays — ObservableArray< T > states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-extended-attributes a cov:ClauseCoverage ;
+    cov:clauseNumber "js-extended-attributes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.     Extended attributes states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-AllowResizable a cov:ClauseCoverage ;
+    cov:clauseNumber "AllowResizable" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.1.   [AllowResizable] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:AllowResizable." .
+
+webidl:Coverage-AllowShared a cov:ClauseCoverage ;
+    cov:clauseNumber "AllowShared" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.2.   [AllowShared] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:AllowShared." .
+
+webidl:Coverage-Clamp a cov:ClauseCoverage ;
+    cov:clauseNumber "Clamp" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.3.   [Clamp] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:Clamp." .
+
+webidl:Coverage-CrossOriginIsolated a cov:ClauseCoverage ;
+    cov:clauseNumber "CrossOriginIsolated" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.4.   [CrossOriginIsolated] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:CrossOriginIsolated." .
+
+webidl:Coverage-Default a cov:ClauseCoverage ;
+    cov:clauseNumber "Default" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.5.   [Default] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:Default." .
+
+webidl:Coverage-EnforceRange a cov:ClauseCoverage ;
+    cov:clauseNumber "EnforceRange" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.6.   [EnforceRange] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:EnforceRange." .
+
+webidl:Coverage-Exposed a cov:ClauseCoverage ;
+    cov:clauseNumber "Exposed" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.7.   [Exposed] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:Exposed." .
+
+webidl:Coverage-Global a cov:ClauseCoverage ;
+    cov:clauseNumber "Global" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.8.     [Global] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:Global." .
+
+webidl:Coverage-NewObject a cov:ClauseCoverage ;
+    cov:clauseNumber "NewObject" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.9.   [NewObject] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:NewObject." .
+
+webidl:Coverage-PutForwards a cov:ClauseCoverage ;
+    cov:clauseNumber "PutForwards" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.10.   [PutForwards] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:PutForwards." .
+
+webidl:Coverage-Replaceable a cov:ClauseCoverage ;
+    cov:clauseNumber "Replaceable" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.11.   [Replaceable] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:Replaceable." .
+
+webidl:Coverage-SameObject a cov:ClauseCoverage ;
+    cov:clauseNumber "SameObject" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.12.   [SameObject] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:SameObject." .
+
+webidl:Coverage-SecureContext a cov:ClauseCoverage ;
+    cov:clauseNumber "SecureContext" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.13.   [SecureContext] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:SecureContext." .
+
+webidl:Coverage-Unscopable a cov:ClauseCoverage ;
+    cov:clauseNumber "Unscopable" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.3.14.   [Unscopable] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:Unscopable." .
+
+webidl:Coverage-js-legacy-extended-attributes a cov:ClauseCoverage ;
+    cov:clauseNumber "js-legacy-extended-attributes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.4.     Legacy extended attributes states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-LegacyFactoryFunction a cov:ClauseCoverage ;
+    cov:clauseNumber "LegacyFactoryFunction" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.4.1.     [LegacyFactoryFunction] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:LegacyFactoryFunction." .
+
+webidl:Coverage-LegacyLenientSetter a cov:ClauseCoverage ;
+    cov:clauseNumber "LegacyLenientSetter" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.4.2.     [LegacyLenientSetter] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:LegacyLenientSetter." .
+
+webidl:Coverage-LegacyLenientThis a cov:ClauseCoverage ;
+    cov:clauseNumber "LegacyLenientThis" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.4.3.     [LegacyLenientThis] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:LegacyLenientThis." .
+
+webidl:Coverage-LegacyNamespace a cov:ClauseCoverage ;
+    cov:clauseNumber "LegacyNamespace" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.4.4.   [LegacyNamespace] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:LegacyNamespace." .
+
+webidl:Coverage-LegacyNoInterfaceObject a cov:ClauseCoverage ;
+    cov:clauseNumber "LegacyNoInterfaceObject" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.4.5.     [LegacyNoInterfaceObject] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:LegacyNoInterfaceObject." .
+
+webidl:Coverage-LegacyNullToEmptyString a cov:ClauseCoverage ;
+    cov:clauseNumber "LegacyNullToEmptyString" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.4.6.     [LegacyNullToEmptyString] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:LegacyNullToEmptyString." .
+
+webidl:Coverage-LegacyOverrideBuiltIns a cov:ClauseCoverage ;
+    cov:clauseNumber "LegacyOverrideBuiltIns" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.4.7.     [LegacyOverrideBuiltIns] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:LegacyOverrideBuiltIns." .
+
+webidl:Coverage-LegacyTreatNonObjectAsNull a cov:ClauseCoverage ;
+    cov:clauseNumber "LegacyTreatNonObjectAsNull" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.4.8.     [LegacyTreatNonObjectAsNull] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:LegacyTreatNonObjectAsNull." .
+
+webidl:Coverage-LegacyUnenumerableNamedProperties a cov:ClauseCoverage ;
+    cov:clauseNumber "LegacyUnenumerableNamedProperties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.4.9.   [LegacyUnenumerableNamedProperties] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:LegacyUnenumerableNamedProperties." .
+
+webidl:Coverage-LegacyUnforgeable a cov:ClauseCoverage ;
+    cov:clauseNumber "LegacyUnforgeable" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.4.10.     [LegacyUnforgeable] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:LegacyUnforgeable." .
+
+webidl:Coverage-LegacyWindowAlias a cov:ClauseCoverage ;
+    cov:clauseNumber "LegacyWindowAlias" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.4.11.   [LegacyWindowAlias] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:LegacyWindowAlias." .
+
+webidl:Coverage-js-security a cov:ClauseCoverage ;
+    cov:clauseNumber "js-security" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.5.     Security states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-overloads a cov:ClauseCoverage ;
+    cov:clauseNumber "js-overloads" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.6.     Overload resolution algorithm states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-interfaces a cov:ClauseCoverage ;
+    cov:clauseNumber "js-interfaces" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.     Interfaces states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-interface-object a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-object" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.1.       Interface object states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-legacy-factory-functions a cov:ClauseCoverage ;
+    cov:clauseNumber "legacy-factory-functions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.2.     Legacy factory functions states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-interface-prototype-object a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-prototype-object" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.3.   Interface prototype object states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-named-properties-object a cov:ClauseCoverage ;
+    cov:clauseNumber "named-properties-object" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.4.   Named properties object states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-named-properties-object-getownproperty a cov:ClauseCoverage ;
+    cov:clauseNumber "named-properties-object-getownproperty" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.4.1.   [[GetOwnProperty]] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-named-properties-object-defineownproperty a cov:ClauseCoverage ;
+    cov:clauseNumber "named-properties-object-defineownproperty" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.4.2.   [[DefineOwnProperty]] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-named-properties-object-delete a cov:ClauseCoverage ;
+    cov:clauseNumber "named-properties-object-delete" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.4.3.   [[Delete]] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-named-properties-object-setprototypeof a cov:ClauseCoverage ;
+    cov:clauseNumber "named-properties-object-setprototypeof" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.4.4.   [[SetPrototypeOf]] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-named-properties-object-preventextensions a cov:ClauseCoverage ;
+    cov:clauseNumber "named-properties-object-preventextensions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.4.5.   [[PreventExtensions]] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-constants a cov:ClauseCoverage ;
+    cov:clauseNumber "js-constants" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.5.     Constants states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-attributes a cov:ClauseCoverage ;
+    cov:clauseNumber "js-attributes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.6.     Attributes states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-operations a cov:ClauseCoverage ;
+    cov:clauseNumber "js-operations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.7.     Operations states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-default-operations a cov:ClauseCoverage ;
+    cov:clauseNumber "js-default-operations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.7.1.     Default operations states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-default-tojson a cov:ClauseCoverage ;
+    cov:clauseNumber "js-default-tojson" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.7.1.1.     Default toJSON operation states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-stringifier a cov:ClauseCoverage ;
+    cov:clauseNumber "js-stringifier" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.8.     Stringifiers states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-iterable a cov:ClauseCoverage ;
+    cov:clauseNumber "js-iterable" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.9.     Iterable declarations states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-default-iterator-object a cov:ClauseCoverage ;
+    cov:clauseNumber "js-default-iterator-object" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.9.1.     Default iterator objects states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-iterator-prototype-object a cov:ClauseCoverage ;
+    cov:clauseNumber "js-iterator-prototype-object" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.9.2.     Iterator prototype object states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-asynchronous-iterable a cov:ClauseCoverage ;
+    cov:clauseNumber "js-asynchronous-iterable" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.10.     Asynchronous iterable declarations states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-default-asynchronous-iterator-object a cov:ClauseCoverage ;
+    cov:clauseNumber "js-default-asynchronous-iterator-object" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.10.1.     Default asynchronous iterator objects states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-asynchronous-iterator-prototype-object a cov:ClauseCoverage ;
+    cov:clauseNumber "js-asynchronous-iterator-prototype-object" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.10.2.     Asynchronous iterator prototype object states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-maplike a cov:ClauseCoverage ;
+    cov:clauseNumber "js-maplike" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.11.     Maplike declarations states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-map-size a cov:ClauseCoverage ;
+    cov:clauseNumber "js-map-size" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.11.1.     size states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-map-iterator a cov:ClauseCoverage ;
+    cov:clauseNumber "js-map-iterator" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.11.2.         %Symbol.iterator% states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-map-entries a cov:ClauseCoverage ;
+    cov:clauseNumber "js-map-entries" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.11.3.     entries states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-map-keys a cov:ClauseCoverage ;
+    cov:clauseNumber "js-map-keys" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.11.4.       keys states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-map-values a cov:ClauseCoverage ;
+    cov:clauseNumber "js-map-values" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.11.5.     values states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-map-forEach a cov:ClauseCoverage ;
+    cov:clauseNumber "js-map-forEach" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.11.6.       forEach states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-map-get a cov:ClauseCoverage ;
+    cov:clauseNumber "js-map-get" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.11.7.       get states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-map-has a cov:ClauseCoverage ;
+    cov:clauseNumber "js-map-has" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.11.8.     has states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-map-set a cov:ClauseCoverage ;
+    cov:clauseNumber "js-map-set" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.11.9.     set states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-map-delete a cov:ClauseCoverage ;
+    cov:clauseNumber "js-map-delete" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.11.10.     delete states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-map-clear a cov:ClauseCoverage ;
+    cov:clauseNumber "js-map-clear" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.11.11.     clear states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-setlike a cov:ClauseCoverage ;
+    cov:clauseNumber "js-setlike" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.12.     Setlike declarations states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-set-size a cov:ClauseCoverage ;
+    cov:clauseNumber "js-set-size" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.12.1.     size states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-set-iterator a cov:ClauseCoverage ;
+    cov:clauseNumber "js-set-iterator" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.12.2.     %Symbol.iterator% states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-set-entries a cov:ClauseCoverage ;
+    cov:clauseNumber "js-set-entries" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.12.3.       entries states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-set-keys a cov:ClauseCoverage ;
+    cov:clauseNumber "js-set-keys" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.12.4.     keys states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-set-values a cov:ClauseCoverage ;
+    cov:clauseNumber "js-set-values" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.12.5.     values states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-set-forEach a cov:ClauseCoverage ;
+    cov:clauseNumber "js-set-forEach" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.12.6.     forEach states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-set-has a cov:ClauseCoverage ;
+    cov:clauseNumber "js-set-has" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.12.7.     has states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-set-add a cov:ClauseCoverage ;
+    cov:clauseNumber "js-set-add" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.12.8.       add states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-set-delete a cov:ClauseCoverage ;
+    cov:clauseNumber "js-set-delete" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.12.9.     delete states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-set-clear a cov:ClauseCoverage ;
+    cov:clauseNumber "js-set-clear" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.7.12.10.     clear states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-platform-objects a cov:ClauseCoverage ;
+    cov:clauseNumber "js-platform-objects" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.8.     Platform objects implementing interfaces states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-platform-object-setprototypeof a cov:ClauseCoverage ;
+    cov:clauseNumber "platform-object-setprototypeof" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.8.1.     [[SetPrototypeOf]] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-legacy-platform-objects a cov:ClauseCoverage ;
+    cov:clauseNumber "js-legacy-platform-objects" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.9.       Legacy platform objects states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-legacy-platform-object-getownproperty a cov:ClauseCoverage ;
+    cov:clauseNumber "legacy-platform-object-getownproperty" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.9.1.     [[GetOwnProperty]] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-legacy-platform-object-set a cov:ClauseCoverage ;
+    cov:clauseNumber "legacy-platform-object-set" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.9.2.     [[Set]] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-legacy-platform-object-defineownproperty a cov:ClauseCoverage ;
+    cov:clauseNumber "legacy-platform-object-defineownproperty" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.9.3.     [[DefineOwnProperty]] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-legacy-platform-object-delete a cov:ClauseCoverage ;
+    cov:clauseNumber "legacy-platform-object-delete" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.9.4.     [[Delete]] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-legacy-platform-object-preventextensions a cov:ClauseCoverage ;
+    cov:clauseNumber "legacy-platform-object-preventextensions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.9.5.     [[PreventExtensions]] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-legacy-platform-object-ownpropertykeys a cov:ClauseCoverage ;
+    cov:clauseNumber "legacy-platform-object-ownpropertykeys" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.9.6.       [[OwnPropertyKeys]] states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-legacy-platform-object-abstract-ops a cov:ClauseCoverage ;
+    cov:clauseNumber "legacy-platform-object-abstract-ops" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.9.7.   Abstract operations states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-observable-arrays a cov:ClauseCoverage ;
+    cov:clauseNumber "js-observable-arrays" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.10.     Observable array exotic objects states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-observable-array-defineProperty a cov:ClauseCoverage ;
+    cov:clauseNumber "js-observable-array-defineProperty" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.10.1.      defineProperty states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-observable-array-deleteProperty a cov:ClauseCoverage ;
+    cov:clauseNumber "js-observable-array-deleteProperty" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.10.2.      deleteProperty states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-observable-array-get a cov:ClauseCoverage ;
+    cov:clauseNumber "js-observable-array-get" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.10.3.      get states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-observable-array-getOwnPropertyDescriptor a cov:ClauseCoverage ;
+    cov:clauseNumber "js-observable-array-getOwnPropertyDescriptor" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.10.4.      getOwnPropertyDescriptor states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-observable-array-has a cov:ClauseCoverage ;
+    cov:clauseNumber "js-observable-array-has" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.10.5.      has states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-observable-array-ownKeys a cov:ClauseCoverage ;
+    cov:clauseNumber "js-observable-array-ownKeys" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.10.6.      ownKeys states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-observable-array-preventExtensions a cov:ClauseCoverage ;
+    cov:clauseNumber "js-observable-array-preventExtensions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.10.7.      preventExtensions states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-observable-array-set a cov:ClauseCoverage ;
+    cov:clauseNumber "js-observable-array-set" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.10.8.      set states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-observable-array-abstract-operations a cov:ClauseCoverage ;
+    cov:clauseNumber "js-observable-array-abstract-operations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.10.9.     Abstract operations states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-user-objects a cov:ClauseCoverage ;
+    cov:clauseNumber "js-user-objects" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.11.     Callback interfaces states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-legacy-callback-interface-object a cov:ClauseCoverage ;
+    cov:clauseNumber "legacy-callback-interface-object" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.11.1.   Legacy callback interface object states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-invoking-callback-functions a cov:ClauseCoverage ;
+    cov:clauseNumber "js-invoking-callback-functions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.12.     Invoking callback functions states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-namespaces a cov:ClauseCoverage ;
+    cov:clauseNumber "js-namespaces" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.13.     Namespaces states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-namespace-object a cov:ClauseCoverage ;
+    cov:clauseNumber "namespace-object" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.13.1.   Namespace object states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-DOMException-specialness a cov:ClauseCoverage ;
+    cov:clauseNumber "js-DOMException-specialness" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.14.1.           DOMException   custom bindings states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-exception-objects a cov:ClauseCoverage ;
+    cov:clauseNumber "js-exception-objects" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.14.2.     Exception objects states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-creating-throwing-exceptions a cov:ClauseCoverage ;
+    cov:clauseNumber "js-creating-throwing-exceptions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.14.3.     Creating and throwing exceptions states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-js-handling-exceptions a cov:ClauseCoverage ;
+    cov:clauseNumber "js-handling-exceptions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section 3.14.4.     Handling exceptions states an ordered sequence of JavaScript internal methods. OWL 2 DL cannot state that step order. The construct the steps expose is webidl:JavaScriptBinding." .
+
+webidl:Coverage-common a cov:ClauseCoverage ;
+    cov:clauseNumber "common" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:CommonDefinition .
+
+webidl:Coverage-ArrayBufferView a cov:ClauseCoverage ;
+    cov:clauseNumber "ArrayBufferView" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:ArrayBufferView .
+
+webidl:Coverage-BufferSource a cov:ClauseCoverage ;
+    cov:clauseNumber "BufferSource" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:BufferSource .
+
+webidl:Coverage-AllowSharedBufferSource a cov:ClauseCoverage ;
+    cov:clauseNumber "AllowSharedBufferSource" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:AllowSharedBufferSource .
+
+webidl:Coverage-idl-DOMException a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-DOMException" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:DOMException .
+
+webidl:Coverage-Function a cov:ClauseCoverage ;
+    cov:clauseNumber "Function" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Function .
+
+webidl:Coverage-VoidFunction a cov:ClauseCoverage ;
+    cov:clauseNumber "VoidFunction" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:VoidFunction .
+
+webidl:Coverage-extensibility a cov:ClauseCoverage ;
+    cov:clauseNumber "extensibility" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:Extensibility .
+
+webidl:Coverage-legacy-constructs a cov:ClauseCoverage ;
+    cov:clauseNumber "legacy-constructs" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The legacy-constructs section says that legacy forms are not for new specifications. The legacy extended attributes are individuals of webidl:ExtendedAttribute. This section adds no further class." .
+
+webidl:Coverage-referencing a cov:ClauseCoverage ;
+    cov:clauseNumber "referencing" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The referencing section explains how another document names this standard. It does not add a language construct." .
+
+webidl:Coverage-priv-sec a cov:ClauseCoverage ;
+    cov:clauseNumber "priv-sec" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The privacy and security section discusses consequences for implementers. It does not state an IDL constraint whose failure is a violation." .
+
+webidl:Coverage-acknowledgements a cov:ClauseCoverage ;
+    cov:clauseNumber "acknowledgements" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section Acknowledgments is front matter, an index, a reference list, or a rights notice. It states no constraint on an IDL fragment or on a platform object." .
+
+webidl:Coverage-idl-grammar a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-grammar" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The IDL grammar section is a context-free grammar. OWL 2 DL cannot state those token sequences. The definition classes stand for the nonterminals. The extractor found no bracketed production lines, because the edition marks grammar with Bikeshed nodes rather than a bracketed production form." .
+
+webidl:Coverage-conventions a cov:ClauseCoverage ;
+    cov:clauseNumber "conventions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section Document conventions is front matter, an index, a reference list, or a rights notice. It states no constraint on an IDL fragment or on a platform object." .
+
+webidl:Coverage-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy webidl:ConformingImplementation .
+
+webidl:Coverage-ipr a cov:ClauseCoverage ;
+    cov:clauseNumber "ipr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section Intellectual property rights is front matter, an index, a reference list, or a rights notice. It states no constraint on an IDL fragment or on a platform object." .
+
+webidl:Coverage-index-defined-here a cov:ClauseCoverage ;
+    cov:clauseNumber "index-defined-here" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section Terms defined by this specification is front matter, an index, a reference list, or a rights notice. It states no constraint on an IDL fragment or on a platform object." .
+
+webidl:Coverage-index-defined-elsewhere a cov:ClauseCoverage ;
+    cov:clauseNumber "index-defined-elsewhere" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section Terms defined by reference is front matter, an index, a reference list, or a rights notice. It states no constraint on an IDL fragment or on a platform object." .
+
+webidl:Coverage-normative a cov:ClauseCoverage ;
+    cov:clauseNumber "normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section Normative References is front matter, an index, a reference list, or a rights notice. It states no constraint on an IDL fragment or on a platform object." .
+
+webidl:Coverage-informative a cov:ClauseCoverage ;
+    cov:clauseNumber "informative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section Non-Normative References is front matter, an index, a reference list, or a rights notice. It states no constraint on an IDL fragment or on a platform object." .
+
+webidl:Coverage-idl-index a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-index" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section IDL Index is front matter, an index, a reference list, or a rights notice. It states no constraint on an IDL fragment or on a platform object." .
+

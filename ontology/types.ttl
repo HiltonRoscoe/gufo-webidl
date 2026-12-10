@@ -1,0 +1,404 @@
+@prefix webidl: <https://hiltonroscoe.com/ns/gufo/webidl#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+# IDL types. Numeric values follow IEEE 754 of 22 July 2019 by citation.
+# This module does not declare an IEEE class. String tokens are not Infra strings.
+# Buffer typedefs are typedefs, not a second buffer-source class from another namespace.
+# This module owl:imports the spine only.
+
+skos:definition a owl:AnnotationProperty .
+dct:license a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/webidl#types> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/webidl#> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    dc:title "gUFO-Web IDL types"@en ;
+    rdfs:comment "The type kinds and the closed sets of integer, float, string, and extended-attribute individuals."@en .
+
+webidl:IdlType a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    rdfs:label "IDL type"@en ;
+    skos:definition "A type of the language. A specific type categorizes values in that type. It is not an ECMAScript type and not an Infra type."@en ;
+    cov:clauseNumber "idl-types" ;
+    gufo:categorizes webidl:IdlValue .
+
+webidl:IdlValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "IDL value"@en ;
+    skos:definition "A value in the value space of an IDL type. The value is not a JavaScript object."@en .
+
+webidl:PrimitiveType a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:IdlType ;
+    rdfs:label "primitive type"@en ;
+    skos:definition "A type whose values are not platform objects, dictionaries, sequences, or records."@en .
+
+webidl:IntegerType a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:PrimitiveType ;
+    rdfs:label "integer type"@en ;
+    skos:definition "One of the eight fixed-width integer types. bigint is not one of them."@en ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( webidl:byte webidl:octet webidl:short webidl:unsignedShort webidl:long webidl:unsignedLong webidl:longLong webidl:unsignedLongLong ) ] .
+
+webidl:FloatType a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:PrimitiveType ;
+    rdfs:label "float type"@en ;
+    skos:definition "A floating-point type whose numeric values are those of IEEE 754. This class is not an IEEE format class."@en ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( webidl:float webidl:unrestrictedFloat webidl:double webidl:unrestrictedDouble ) ] .
+
+webidl:StringType a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:PrimitiveType ;
+    rdfs:label "string type"@en ;
+    skos:definition "DOMString, ByteString, or USVString. The three are not Infra string classes."@en ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( webidl:DOMString webidl:ByteString webidl:USVString ) ] .
+
+webidl:NullableType a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:IdlType ;
+    rdfs:label "nullable type"@en ;
+    skos:definition "A type that adds the absence of a value to the values of another type."@en ;
+    cov:clauseNumber "idl-nullable-type" .
+
+webidl:SequenceType a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:IdlType ;
+    rdfs:label "sequence type"@en ;
+    skos:definition "An ordered list type of this language. It is not an Infra list."@en ;
+    cov:clauseNumber "idl-sequence" .
+
+webidl:AsyncSequenceType a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:IdlType ;
+    rdfs:label "async sequence type"@en ;
+    skos:definition "A sequence whose values arrive over time. It is not an interface."@en ;
+    cov:clauseNumber "idl-async-iterable-type" .
+
+webidl:RecordType a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:IdlType ;
+    rdfs:label "record type"@en ;
+    skos:definition "A type of string-keyed values. It is not a dictionary and not an Infra map."@en ;
+    cov:clauseNumber "idl-record" .
+
+webidl:PromiseType a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:IdlType ;
+    rdfs:label "promise type"@en ;
+    skos:definition "A type of a value that will be produced later. The type is not a class of the ECMAScript specification."@en ;
+    cov:clauseNumber "ref-for-map-getting-the-values④" .
+
+webidl:UnionType a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:IdlType ;
+    rdfs:label "union type"@en ;
+    skos:definition "A type whose values are in one of several member types. A union is not an overload set."@en ;
+    cov:clauseNumber "idl-union" ;
+    owl:disjointWith webidl:OverloadSet .
+
+webidl:AnnotatedType a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:IdlType ;
+    rdfs:label "annotated type"@en ;
+    skos:definition "A type with an extended attribute on the type itself."@en ;
+    cov:clauseNumber "idl-annotated-types" .
+
+webidl:BufferSourceType a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:IdlType ;
+    rdfs:label "buffer source type"@en ;
+    skos:definition "A type of a view or a buffer. The common typedefs that name those types are typedefs."@en ;
+    cov:clauseNumber "idl-buffer-source-types" .
+
+webidl:FrozenArrayType a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:IdlType ;
+    rdfs:label "frozen array type"@en ;
+    skos:definition "A sequence type whose JavaScript array is frozen. The type is not the array exotic object."@en ;
+    cov:clauseNumber "prod-BufferRelatedType" .
+
+webidl:ObservableArrayType a owl:Class , gufo:Type ;
+    rdfs:subClassOf webidl:IdlType ;
+    rdfs:label "observable array type"@en ;
+    skos:definition "A sequence type whose mutations are observed. The type is not the proxy exotic object."@en ;
+    cov:clauseNumber "ref-for-sequence-type①⓪" .
+
+webidl:ExtendedAttribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "extended attribute"@en ;
+    skos:definition "A closed marker that changes how a declaration is bound. The marker is not a member."@en ;
+    cov:clauseNumber "idl-extended-attributes" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( webidl:AllowResizable webidl:AllowShared webidl:Clamp webidl:CrossOriginIsolated webidl:Default webidl:EnforceRange webidl:Exposed webidl:Global webidl:NewObject webidl:PutForwards webidl:Replaceable webidl:SameObject webidl:SecureContext webidl:Unscopable webidl:LegacyFactoryFunction webidl:LegacyLenientSetter webidl:LegacyLenientThis webidl:LegacyNamespace webidl:LegacyNoInterfaceObject webidl:LegacyNullToEmptyString webidl:LegacyOverrideBuiltIns webidl:LegacyTreatNonObjectAsNull webidl:LegacyUnenumerableNamedProperties webidl:LegacyUnforgeable webidl:LegacyWindowAlias ) ] .
+
+webidl:anyType a webidl:PrimitiveType , owl:NamedIndividual ;
+    rdfs:label "any"@en ;
+    cov:clauseNumber "idl-any" .
+
+webidl:undefinedType a webidl:PrimitiveType , owl:NamedIndividual ;
+    rdfs:label "undefined"@en ;
+    cov:clauseNumber "idl-undefined" .
+
+webidl:booleanType a webidl:PrimitiveType , owl:NamedIndividual ;
+    rdfs:label "boolean"@en ;
+    cov:clauseNumber "idl-boolean" .
+
+webidl:bigintType a webidl:PrimitiveType , owl:NamedIndividual ;
+    rdfs:label "bigint"@en ;
+    cov:clauseNumber "idl-bigint" .
+
+webidl:objectType a webidl:PrimitiveType , owl:NamedIndividual ;
+    rdfs:label "object"@en ;
+    cov:clauseNumber "idl-object" .
+
+webidl:symbolType a webidl:PrimitiveType , owl:NamedIndividual ;
+    rdfs:label "symbol"@en ;
+    cov:clauseNumber "idl-symbol" .
+
+webidl:byte a webidl:IntegerType , owl:NamedIndividual ;
+    rdfs:label "byte"@en ;
+    cov:clauseNumber "idl-byte" .
+
+webidl:octet a webidl:IntegerType , owl:NamedIndividual ;
+    rdfs:label "octet"@en ;
+    cov:clauseNumber "idl-octet" .
+
+webidl:short a webidl:IntegerType , owl:NamedIndividual ;
+    rdfs:label "short"@en ;
+    cov:clauseNumber "idl-short" .
+
+webidl:unsignedShort a webidl:IntegerType , owl:NamedIndividual ;
+    rdfs:label "unsignedShort"@en ;
+    cov:clauseNumber "idl-unsigned-short" .
+
+webidl:long a webidl:IntegerType , owl:NamedIndividual ;
+    rdfs:label "long"@en ;
+    cov:clauseNumber "idl-long" .
+
+webidl:unsignedLong a webidl:IntegerType , owl:NamedIndividual ;
+    rdfs:label "unsignedLong"@en ;
+    cov:clauseNumber "idl-unsigned-long" .
+
+webidl:longLong a webidl:IntegerType , owl:NamedIndividual ;
+    rdfs:label "longLong"@en ;
+    cov:clauseNumber "idl-long-long" .
+
+webidl:unsignedLongLong a webidl:IntegerType , owl:NamedIndividual ;
+    rdfs:label "unsignedLongLong"@en ;
+    cov:clauseNumber "idl-unsigned-long-long" .
+
+webidl:float a webidl:FloatType , owl:NamedIndividual ;
+    rdfs:label "float"@en ;
+    cov:clauseNumber "idl-float" .
+
+webidl:unrestrictedFloat a webidl:FloatType , owl:NamedIndividual ;
+    rdfs:label "unrestrictedFloat"@en ;
+    cov:clauseNumber "idl-unrestricted-float" .
+
+webidl:double a webidl:FloatType , owl:NamedIndividual ;
+    rdfs:label "double"@en ;
+    cov:clauseNumber "idl-double" .
+
+webidl:unrestrictedDouble a webidl:FloatType , owl:NamedIndividual ;
+    rdfs:label "unrestrictedDouble"@en ;
+    cov:clauseNumber "idl-unrestricted-double" .
+
+webidl:DOMString a webidl:StringType , owl:NamedIndividual ;
+    rdfs:label "DOMString"@en ;
+    cov:clauseNumber "idl-DOMString" .
+
+webidl:ByteString a webidl:StringType , owl:NamedIndividual ;
+    rdfs:label "ByteString"@en ;
+    cov:clauseNumber "idl-ByteString" .
+
+webidl:USVString a webidl:StringType , owl:NamedIndividual ;
+    rdfs:label "USVString"@en ;
+    cov:clauseNumber "idl-USVString" .
+
+webidl:ArrayBufferView a webidl:Typedef , owl:NamedIndividual ;
+    rdfs:label "ArrayBufferView"@en ;
+    cov:clauseNumber "ArrayBufferView" .
+
+webidl:BufferSource a webidl:Typedef , owl:NamedIndividual ;
+    rdfs:label "BufferSource"@en ;
+    cov:clauseNumber "BufferSource" .
+
+webidl:AllowSharedBufferSource a webidl:Typedef , owl:NamedIndividual ;
+    rdfs:label "AllowSharedBufferSource"@en ;
+    cov:clauseNumber "AllowSharedBufferSource" .
+
+webidl:Function a owl:Class , webidl:CallbackFunction , gufo:EventType ;
+    rdfs:subClassOf webidl:CallbackInvocation ;
+    rdfs:label "Function"@en ;
+    skos:definition "A callback function. Each time it is called, that call is a callback invocation."@en ;
+    cov:clauseNumber "Function" .
+
+webidl:VoidFunction a owl:Class , webidl:CallbackFunction , gufo:EventType ;
+    rdfs:subClassOf webidl:CallbackInvocation ;
+    rdfs:label "VoidFunction"@en ;
+    skos:definition "A callback function. Each time it is called, that call is a callback invocation."@en ;
+    cov:clauseNumber "VoidFunction" .
+
+webidl:AllowResizable a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "AllowResizable"@en .
+
+webidl:AllowShared a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "AllowShared"@en .
+
+webidl:Clamp a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "Clamp"@en .
+
+webidl:CrossOriginIsolated a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "CrossOriginIsolated"@en .
+
+webidl:Default a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "Default"@en .
+
+webidl:EnforceRange a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "EnforceRange"@en .
+
+webidl:Exposed a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "Exposed"@en .
+
+webidl:Global a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "Global"@en .
+
+webidl:NewObject a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "NewObject"@en .
+
+webidl:PutForwards a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "PutForwards"@en .
+
+webidl:Replaceable a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "Replaceable"@en .
+
+webidl:SameObject a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "SameObject"@en .
+
+webidl:SecureContext a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "SecureContext"@en .
+
+webidl:Unscopable a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "Unscopable"@en .
+
+webidl:LegacyFactoryFunction a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "LegacyFactoryFunction"@en .
+
+webidl:LegacyLenientSetter a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "LegacyLenientSetter"@en .
+
+webidl:LegacyLenientThis a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "LegacyLenientThis"@en .
+
+webidl:LegacyNamespace a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "LegacyNamespace"@en .
+
+webidl:LegacyNoInterfaceObject a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "LegacyNoInterfaceObject"@en .
+
+webidl:LegacyNullToEmptyString a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "LegacyNullToEmptyString"@en .
+
+webidl:LegacyOverrideBuiltIns a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "LegacyOverrideBuiltIns"@en .
+
+webidl:LegacyTreatNonObjectAsNull a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "LegacyTreatNonObjectAsNull"@en .
+
+webidl:LegacyUnenumerableNamedProperties a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "LegacyUnenumerableNamedProperties"@en .
+
+webidl:LegacyUnforgeable a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "LegacyUnforgeable"@en .
+
+webidl:LegacyWindowAlias a webidl:ExtendedAttribute , owl:NamedIndividual ;
+    rdfs:label "LegacyWindowAlias"@en .
+
+webidl:nameIndexSizeError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "IndexSizeError"@en .
+
+webidl:nameHierarchyRequestError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "HierarchyRequestError"@en .
+
+webidl:nameWrongDocumentError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "WrongDocumentError"@en .
+
+webidl:nameInvalidCharacterError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "InvalidCharacterError"@en .
+
+webidl:nameNoModificationAllowedError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "NoModificationAllowedError"@en .
+
+webidl:nameNotFoundError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "NotFoundError"@en .
+
+webidl:nameNotSupportedError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "NotSupportedError"@en .
+
+webidl:nameInUseAttributeError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "InUseAttributeError"@en .
+
+webidl:nameInvalidStateError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "InvalidStateError"@en .
+
+webidl:nameSyntaxError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "SyntaxError"@en .
+
+webidl:nameInvalidModificationError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "InvalidModificationError"@en .
+
+webidl:nameNamespaceError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "NamespaceError"@en .
+
+webidl:nameInvalidAccessError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "InvalidAccessError"@en .
+
+webidl:nameTypeMismatchError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "TypeMismatchError"@en .
+
+webidl:nameSecurityError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "SecurityError"@en .
+
+webidl:nameNetworkError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "NetworkError"@en .
+
+webidl:nameAbortError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "AbortError"@en .
+
+webidl:nameURLMismatchError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "URLMismatchError"@en .
+
+webidl:nameTimeoutError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "TimeoutError"@en .
+
+webidl:nameInvalidNodeTypeError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "InvalidNodeTypeError"@en .
+
+webidl:nameDataCloneError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "DataCloneError"@en .
+
+webidl:nameEncodingError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "EncodingError"@en .
+
+webidl:nameNotReadableError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "NotReadableError"@en .
+
+webidl:nameUnknownError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "UnknownError"@en .
+
+webidl:nameConstraintError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "ConstraintError"@en .
+
+webidl:nameDataError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "DataError"@en .
+
+webidl:nameTransactionInactiveError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "TransactionInactiveError"@en .
+
+webidl:nameReadOnlyError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "ReadOnlyError"@en .
+
+webidl:nameVersionError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "VersionError"@en .
+
+webidl:nameOperationError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "OperationError"@en .
+
+webidl:nameNotAllowedError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "NotAllowedError"@en .
+
+webidl:nameOptOutError a webidl:ExceptionName , owl:NamedIndividual ;
+    rdfs:label "OptOutError"@en .

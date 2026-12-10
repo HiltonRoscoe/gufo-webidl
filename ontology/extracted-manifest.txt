@@ -1,0 +1,251 @@
+FILE references/webidl-2026-12-07.html
+SECTIONS
+title		Web IDL
+abstract	title	 Abstract 
+contents	title	Table of Contents
+introduction	title	 1.   Introduction   
+idl	title	 2.   Interface definition language   
+idl-names	idl	 2.1.   Names   
+idl-interfaces	idl	 2.2.   Interfaces   
+idl-interface-mixins	idl	 2.3.   Interface mixins   
+using-mixins-and-partials	idl-interface-mixins	 2.3.1.   Using mixins and partials   
+idl-callback-interfaces	idl	 2.4.   Callback interfaces   
+idl-members	idl	 2.5.   Members   
+idl-constants	idl-members	 2.5.1.   Constants   
+idl-attributes	idl-members	 2.5.2.   Attributes   
+idl-operations	idl-members	 2.5.3.   Operations   
+idl-tojson-operation	idl-operations	 2.5.3.1.   toJSON   
+idl-constructors	idl-members	 2.5.4.     Constructor operations   
+idl-stringifiers	idl-members	 2.5.5.   Stringifiers   
+idl-special-operations	idl-members	 2.5.6.   Special operations   
+idl-indexed-properties	idl-special-operations	 2.5.6.1.   Indexed properties   
+idl-named-properties	idl-special-operations	 2.5.6.2.   Named properties   
+idl-static-attributes-and-operations	idl-members	 2.5.7.   Static attributes and operations   
+idl-overloading	idl-members	 2.5.8.   Overloading   
+idl-overloading-vs-union	idl-overloading	 2.5.8.1.   Overloading vs. union types   
+idl-iterable	idl-members	 2.5.9.   Iterable declarations   
+idl-async-iterable-declaration	idl-members	 2.5.10.     Asynchronously iterable declarations   
+idl-maplike	idl-members	 2.5.11.   Maplike declarations   
+idl-setlike	idl-members	 2.5.12.   Setlike declarations   
+idl-namespaces	idl	 2.6.   Namespaces   
+idl-dictionaries	idl	 2.7.   Dictionaries   
+idl-exceptions	idl	 2.8.   Exceptions   
+idl-DOMException-error-names	idl-exceptions	 2.8.1.   Base   DOMException   error names   
+idl-DOMException-derived-interfaces	idl-exceptions	 2.8.2.     DOMException   derived interfaces   
+idl-DOMException-derived-predefineds	idl-exceptions	 2.8.3.     Predefined   DOMException   derived interfaces   
+idl-enums	idl	 2.9.   Enumerations   
+idl-callback-functions	idl	 2.10.   Callback functions   
+idl-typedefs	idl	 2.11.   Typedefs   
+idl-objects	idl	 2.12.   Objects implementing interfaces   
+idl-types	idl	 2.13.   Types   
+idl-any	idl-types	 2.13.1.     any   
+idl-undefined	idl-types	 2.13.2.     undefined   
+idl-boolean	idl-types	 2.13.3.     boolean   
+idl-byte	idl-types	 2.13.4.     byte   
+idl-octet	idl-types	 2.13.5.     octet   
+idl-short	idl-types	 2.13.6.     short   
+idl-unsigned-short	idl-types	 2.13.7.     unsigned short   
+idl-long	idl-types	 2.13.8.     long   
+idl-unsigned-long	idl-types	 2.13.9.     unsigned long   
+idl-long-long	idl-types	 2.13.10.     long long   
+idl-unsigned-long-long	idl-types	 2.13.11.     unsigned long long   
+idl-float	idl-types	 2.13.12.     float   
+idl-unrestricted-float	idl-types	 2.13.13.     unrestricted float   
+idl-double	idl-types	 2.13.14.     double   
+idl-unrestricted-double	idl-types	 2.13.15.     unrestricted double   
+idl-bigint	idl-types	 2.13.16.   bigint   
+idl-DOMString	idl-types	 2.13.17.     DOMString   
+idl-ByteString	idl-types	 2.13.18.     ByteString   
+idl-USVString	idl-types	 2.13.19.     USVString   
+idl-object	idl-types	 2.13.20.     object   
+idl-symbol	idl-types	 2.13.21.   symbol   
+idl-interface	idl-types	 2.13.22.   Interface types   
+idl-callback-interface	idl-types	 2.13.23.   Callback interface types   
+idl-dictionary	idl-types	 2.13.24.   Dictionary types   
+idl-enumeration	idl-types	 2.13.25.   Enumeration types   
+idl-callback-function	idl-types	 2.13.26.   Callback function types   
+idl-nullable-type	idl-types	 2.13.27.   Nullable types —  T ?   
+idl-sequence	idl-types	 2.13.28.     Sequence types — sequence< T >   
+idl-async-iterable-type	idl-types	 2.13.29.   Async sequence types — async_sequence< T >   
+idl-record	idl-types	 2.13.30.   Record types — record< K ,  V >   
+ref-for-map-getting-the-values④	idl-types	" id="idl-promise"> 2.13.31.     Promise types — Promise< T >   
+idl-union	idl-types	 2.13.32.   Union types   
+idl-annotated-types	idl-types	 2.13.33.   Annotated types   
+idl-buffer-source-types	idl-types	 2.13.34.   Buffer source types   
+prod-BufferRelatedType	idl-types	" id="idl-frozen-array"> 2.13.35.     Frozen array types — FrozenArray< T >   
+ref-for-sequence-type①⓪	idl-types	" id="idl-observable-array"> 2.13.36.   Observable array types — ObservableArray< T >   
+idl-extended-attributes	idl	 2.14.   Extended attributes   
+javascript-binding	title	 3.     JavaScript binding   
+js-environment	javascript-binding	 3.1.     JavaScript environment   
+js-type-mapping	javascript-binding	 3.2.     JavaScript type mapping   
+js-any	js-type-mapping	 3.2.1.     any   
+js-undefined	js-type-mapping	 3.2.2.           undefined   
+js-boolean	js-type-mapping	 3.2.3.     boolean   
+js-integer-types	js-type-mapping	 3.2.4.     Integer types   
+js-byte	js-integer-types	 3.2.4.1.     byte   
+js-octet	js-integer-types	 3.2.4.2.     octet   
+js-short	js-integer-types	 3.2.4.3.     short   
+js-unsigned-short	js-integer-types	 3.2.4.4.     unsigned short   
+js-long	js-integer-types	 3.2.4.5.     long   
+js-unsigned-long	js-integer-types	 3.2.4.6.     unsigned long   
+js-long-long	js-integer-types	 3.2.4.7.     long long   
+js-unsigned-long-long	js-integer-types	 3.2.4.8.     unsigned long long   
+js-integer-types-abstract-ops	js-integer-types	 3.2.4.9.     Abstract operations   
+js-float	js-type-mapping	 3.2.5.     float   
+js-unrestricted-float	js-type-mapping	 3.2.6.     unrestricted float   
+js-double	js-type-mapping	 3.2.7.     double   
+js-unrestricted-double	js-type-mapping	 3.2.8.     unrestricted double   
+js-bigint	js-type-mapping	 3.2.9.     bigint   
+js-DOMString	js-type-mapping	 3.2.10.     DOMString   
+js-ByteString	js-type-mapping	 3.2.11.     ByteString   
+js-USVString	js-type-mapping	 3.2.12.     USVString   
+js-object	js-type-mapping	 3.2.13.     object   
+js-symbol	js-type-mapping	 3.2.14.     symbol   
+js-interface	js-type-mapping	 3.2.15.     Interface types   
+js-callback-interface	js-type-mapping	 3.2.16.     Callback interface types   
+js-dictionary	js-type-mapping	 3.2.17.     Dictionary types   
+js-enumeration	js-type-mapping	 3.2.18.     Enumeration types   
+js-callback-function	js-type-mapping	 3.2.19.     Callback function types   
+js-nullable-type	js-type-mapping	 3.2.20.     Nullable types —  T ?   
+js-sequence	js-type-mapping	 3.2.21.     Sequences — sequence< T >   
+create-sequence-from-iterable	js-sequence	 3.2.21.1.   Creating a sequence from an iterable   
+js-async-iterable	js-type-mapping	 3.2.22.   Async sequences — async_sequence< T >   
+js-async-sequence-iteration	js-async-iterable	 3.2.22.1.   Iterating async sequences   
+js-record	js-type-mapping	 3.2.23.     Records — record< K ,  V >   
+js-promise	js-type-mapping	 3.2.24.     Promise types — Promise< T >   
+js-promise-manipulation	js-promise	 3.2.24.1.     Creating and manipulating Promises   
+js-promise-examples	js-promise	 3.2.24.2.     Examples   
+js-union	js-type-mapping	 3.2.25.     Union types   
+js-buffer-source-types	js-type-mapping	 3.2.26.     Buffer source types   
+js-frozen-array	js-type-mapping	 3.2.27.     Frozen arrays — FrozenArray< T >   
+create-frozen-array-from-iterable	js-frozen-array	 3.2.27.1.   Creating a frozen array from an iterable   
+js-observable-array	js-type-mapping	 3.2.28.     Observable arrays — ObservableArray< T >   
+js-extended-attributes	javascript-binding	 3.3.     Extended attributes   
+AllowResizable	js-extended-attributes	 3.3.1.   [AllowResizable]   
+AllowShared	js-extended-attributes	 3.3.2.   [AllowShared]   
+Clamp	js-extended-attributes	 3.3.3.   [Clamp]   
+CrossOriginIsolated	js-extended-attributes	 3.3.4.   [CrossOriginIsolated]   
+Default	js-extended-attributes	 3.3.5.   [Default]   
+EnforceRange	js-extended-attributes	 3.3.6.   [EnforceRange]   
+Exposed	js-extended-attributes	 3.3.7.   [Exposed]   
+Global	js-extended-attributes	 3.3.8.     [Global]   
+NewObject	js-extended-attributes	 3.3.9.   [NewObject]   
+PutForwards	js-extended-attributes	 3.3.10.   [PutForwards]   
+Replaceable	js-extended-attributes	 3.3.11.   [Replaceable]   
+SameObject	js-extended-attributes	 3.3.12.   [SameObject]   
+SecureContext	js-extended-attributes	 3.3.13.   [SecureContext]   
+Unscopable	js-extended-attributes	 3.3.14.   [Unscopable]   
+js-legacy-extended-attributes	javascript-binding	 3.4.     Legacy extended attributes   
+LegacyFactoryFunction	js-legacy-extended-attributes	 3.4.1.     [LegacyFactoryFunction]   
+LegacyLenientSetter	js-legacy-extended-attributes	 3.4.2.     [LegacyLenientSetter]   
+LegacyLenientThis	js-legacy-extended-attributes	 3.4.3.     [LegacyLenientThis]   
+LegacyNamespace	js-legacy-extended-attributes	 3.4.4.   [LegacyNamespace]   
+LegacyNoInterfaceObject	js-legacy-extended-attributes	 3.4.5.     [LegacyNoInterfaceObject]   
+LegacyNullToEmptyString	js-legacy-extended-attributes	 3.4.6.     [LegacyNullToEmptyString]   
+LegacyOverrideBuiltIns	js-legacy-extended-attributes	 3.4.7.     [LegacyOverrideBuiltIns]   
+LegacyTreatNonObjectAsNull	js-legacy-extended-attributes	 3.4.8.     [LegacyTreatNonObjectAsNull]   
+LegacyUnenumerableNamedProperties	js-legacy-extended-attributes	 3.4.9.   [LegacyUnenumerableNamedProperties]   
+LegacyUnforgeable	js-legacy-extended-attributes	 3.4.10.     [LegacyUnforgeable]   
+LegacyWindowAlias	js-legacy-extended-attributes	 3.4.11.   [LegacyWindowAlias]   
+js-security	javascript-binding	 3.5.     Security   
+js-overloads	javascript-binding	 3.6.     Overload resolution algorithm   
+js-interfaces	javascript-binding	 3.7.     Interfaces   
+interface-object	js-interfaces	 3.7.1.       Interface object   
+legacy-factory-functions	js-interfaces	 3.7.2.     Legacy factory functions   
+interface-prototype-object	js-interfaces	 3.7.3.   Interface prototype object   
+named-properties-object	js-interfaces	 3.7.4.   Named properties object   
+named-properties-object-getownproperty	named-properties-object	 3.7.4.1.   [[GetOwnProperty]]   
+named-properties-object-defineownproperty	named-properties-object	 3.7.4.2.   [[DefineOwnProperty]]   
+named-properties-object-delete	named-properties-object	 3.7.4.3.   [[Delete]]   
+named-properties-object-setprototypeof	named-properties-object	 3.7.4.4.   [[SetPrototypeOf]]   
+named-properties-object-preventextensions	named-properties-object	 3.7.4.5.   [[PreventExtensions]]   
+js-constants	js-interfaces	 3.7.5.     Constants   
+js-attributes	js-interfaces	 3.7.6.     Attributes   
+js-operations	js-interfaces	 3.7.7.     Operations   
+js-default-operations	js-operations	 3.7.7.1.     Default operations   
+js-default-tojson	js-default-operations	 3.7.7.1.1.     Default toJSON operation   
+js-stringifier	js-interfaces	 3.7.8.     Stringifiers   
+js-iterable	js-interfaces	 3.7.9.     Iterable declarations   
+js-default-iterator-object	js-iterable	 3.7.9.1.     Default iterator objects   
+js-iterator-prototype-object	js-iterable	 3.7.9.2.     Iterator prototype object   
+js-asynchronous-iterable	js-interfaces	 3.7.10.     Asynchronous iterable declarations   
+js-default-asynchronous-iterator-object	js-asynchronous-iterable	 3.7.10.1.     Default asynchronous iterator objects   
+js-asynchronous-iterator-prototype-object	js-asynchronous-iterable	 3.7.10.2.     Asynchronous iterator prototype object   
+js-maplike	js-interfaces	 3.7.11.     Maplike declarations   
+js-map-size	js-maplike	 3.7.11.1.     size   
+js-map-iterator	js-maplike	 3.7.11.2.         %Symbol.iterator%   
+js-map-entries	js-maplike	 3.7.11.3.     entries   
+js-map-keys	js-maplike	 3.7.11.4.       keys   
+js-map-values	js-maplike	 3.7.11.5.     values   
+js-map-forEach	js-maplike	 3.7.11.6.       forEach   
+js-map-get	js-maplike	 3.7.11.7.       get   
+js-map-has	js-maplike	 3.7.11.8.     has   
+js-map-set	js-maplike	 3.7.11.9.     set   
+js-map-delete	js-maplike	 3.7.11.10.     delete   
+js-map-clear	js-maplike	 3.7.11.11.     clear   
+js-setlike	js-interfaces	 3.7.12.     Setlike declarations   
+js-set-size	js-setlike	 3.7.12.1.     size   
+js-set-iterator	js-setlike	 3.7.12.2.     %Symbol.iterator%   
+js-set-entries	js-setlike	 3.7.12.3.       entries   
+js-set-keys	js-setlike	 3.7.12.4.     keys   
+js-set-values	js-setlike	 3.7.12.5.     values   
+js-set-forEach	js-setlike	 3.7.12.6.     forEach   
+js-set-has	js-setlike	 3.7.12.7.     has   
+js-set-add	js-setlike	 3.7.12.8.       add   
+js-set-delete	js-setlike	 3.7.12.9.     delete   
+js-set-clear	js-setlike	 3.7.12.10.     clear   
+js-platform-objects	javascript-binding	 3.8.     Platform objects implementing interfaces   
+platform-object-setprototypeof	js-platform-objects	 3.8.1.     [[SetPrototypeOf]]   
+js-legacy-platform-objects	javascript-binding	 3.9.       Legacy platform objects   
+legacy-platform-object-getownproperty	js-legacy-platform-objects	 3.9.1.     [[GetOwnProperty]]   
+legacy-platform-object-set	js-legacy-platform-objects	 3.9.2.     [[Set]]   
+legacy-platform-object-defineownproperty	js-legacy-platform-objects	 3.9.3.     [[DefineOwnProperty]]   
+legacy-platform-object-delete	js-legacy-platform-objects	 3.9.4.     [[Delete]]   
+legacy-platform-object-preventextensions	js-legacy-platform-objects	 3.9.5.     [[PreventExtensions]]   
+legacy-platform-object-ownpropertykeys	js-legacy-platform-objects	 3.9.6.       [[OwnPropertyKeys]]   
+legacy-platform-object-abstract-ops	js-legacy-platform-objects	 3.9.7.   Abstract operations   
+js-observable-arrays	javascript-binding	 3.10.     Observable array exotic objects   
+js-observable-array-defineProperty	js-observable-arrays	 3.10.1.      defineProperty    
+js-observable-array-deleteProperty	js-observable-arrays	 3.10.2.      deleteProperty    
+js-observable-array-get	js-observable-arrays	 3.10.3.      get    
+js-observable-array-getOwnPropertyDescriptor	js-observable-arrays	 3.10.4.      getOwnPropertyDescriptor    
+js-observable-array-has	js-observable-arrays	 3.10.5.      has    
+js-observable-array-ownKeys	js-observable-arrays	 3.10.6.      ownKeys    
+js-observable-array-preventExtensions	js-observable-arrays	 3.10.7.      preventExtensions    
+js-observable-array-set	js-observable-arrays	 3.10.8.      set    
+js-observable-array-abstract-operations	js-observable-arrays	 3.10.9.     Abstract operations   
+js-user-objects	javascript-binding	 3.11.     Callback interfaces   
+legacy-callback-interface-object	js-user-objects	 3.11.1.   Legacy callback interface object   
+js-invoking-callback-functions	javascript-binding	 3.12.     Invoking callback functions   
+js-namespaces	javascript-binding	 3.13.     Namespaces   
+namespace-object	js-namespaces	 3.13.1.   Namespace object   
+js-exceptions	javascript-binding	 3.14.     Exceptions   
+js-DOMException-specialness	js-exceptions	 3.14.1.           DOMException   custom bindings   
+js-exception-objects	js-exceptions	 3.14.2.     Exception objects   
+js-creating-throwing-exceptions	js-exceptions	 3.14.3.     Creating and throwing exceptions   
+js-handling-exceptions	js-exceptions	 3.14.4.     Handling exceptions   
+common	title	 4.   Common definitions   
+ArrayBufferView	common	 4.1.     ArrayBufferView   
+BufferSource	common	 4.2.     BufferSource   
+AllowSharedBufferSource	common	 4.3.   AllowSharedBufferSource   
+idl-DOMException	common	 4.4.     DOMException   
+Function	common	 4.5.     Function   
+VoidFunction	common	 4.6.   VoidFunction   
+extensibility	title	 5.   Extensibility   
+legacy-constructs	title	 6.   Legacy constructs   
+referencing	title	 7.   Referencing this specification   
+priv-sec	title	 8.   Privacy and Security Considerations   
+acknowledgements	title	 Acknowledgments   
+idl-grammar	title	 IDL grammar   
+conventions	title	 Document conventions   
+conformance	title	   Conformance   
+ipr	title	 Intellectual property rights   
+index	title	 Index   
+index-defined-here	index	 Terms defined by this specification   
+index-defined-elsewhere	index	 Terms defined by reference   
+references	title	 References   
+normative	references	 Normative References   
+informative	references	 Non-Normative References   
+idl-index	title	 IDL Index   
+PRODUCTIONS
+PROVISIONS

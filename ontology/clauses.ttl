@@ -1,0 +1,1980 @@
+@prefix webidl: <https://hiltonroscoe.com/ns/gufo/webidl#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/webidl#clauses> a owl:Ontology ;
+    dc:title "gUFO-Web IDL clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration extracted from references/webidl-2026-12-07.html. Numbers are section ids. Not part of the reasoned ontology."@en .
+
+webidl:Clause-js-exceptions a cov:Clause ;
+    cov:clauseNumber "js-exceptions" ;
+    cov:clauseTitle "3.14.     Exceptions" ;
+    cov:isLeaf false ;
+    cov:isNormative false .
+
+webidl:Clause-index a cov:Clause ;
+    cov:clauseNumber "index" ;
+    cov:clauseTitle "Index" ;
+    cov:isLeaf false ;
+    cov:isNormative false .
+
+webidl:Clause-references a cov:Clause ;
+    cov:clauseNumber "references" ;
+    cov:clauseTitle "References" ;
+    cov:isLeaf false ;
+    cov:isNormative false .
+
+webidl:Clause-title a cov:Clause ;
+    cov:clauseNumber "title" ;
+    cov:clauseTitle "Web IDL" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-abstract a cov:Clause ;
+    cov:clauseNumber "abstract" ;
+    cov:clauseTitle "Abstract" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-contents a cov:Clause ;
+    cov:clauseNumber "contents" ;
+    cov:clauseTitle "Table of Contents" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-introduction a cov:Clause ;
+    cov:clauseNumber "introduction" ;
+    cov:clauseTitle "1.   Introduction" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-idl a cov:Clause ;
+    cov:clauseNumber "idl" ;
+    cov:clauseTitle "2.   Interface definition language" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-names a cov:Clause ;
+    cov:clauseNumber "idl-names" ;
+    cov:clauseTitle "2.1.   Names" ;
+    cov:parentClause webidl:Clause-idl ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-interfaces a cov:Clause ;
+    cov:clauseNumber "idl-interfaces" ;
+    cov:clauseTitle "2.2.   Interfaces" ;
+    cov:parentClause webidl:Clause-idl ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-interface-mixins a cov:Clause ;
+    cov:clauseNumber "idl-interface-mixins" ;
+    cov:clauseTitle "2.3.   Interface mixins" ;
+    cov:parentClause webidl:Clause-idl ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-using-mixins-and-partials a cov:Clause ;
+    cov:clauseNumber "using-mixins-and-partials" ;
+    cov:clauseTitle "2.3.1.   Using mixins and partials" ;
+    cov:parentClause webidl:Clause-idl-interface-mixins ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-callback-interfaces a cov:Clause ;
+    cov:clauseNumber "idl-callback-interfaces" ;
+    cov:clauseTitle "2.4.   Callback interfaces" ;
+    cov:parentClause webidl:Clause-idl ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-members a cov:Clause ;
+    cov:clauseNumber "idl-members" ;
+    cov:clauseTitle "2.5.   Members" ;
+    cov:parentClause webidl:Clause-idl ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-constants a cov:Clause ;
+    cov:clauseNumber "idl-constants" ;
+    cov:clauseTitle "2.5.1.   Constants" ;
+    cov:parentClause webidl:Clause-idl-members ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-attributes a cov:Clause ;
+    cov:clauseNumber "idl-attributes" ;
+    cov:clauseTitle "2.5.2.   Attributes" ;
+    cov:parentClause webidl:Clause-idl-members ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-operations a cov:Clause ;
+    cov:clauseNumber "idl-operations" ;
+    cov:clauseTitle "2.5.3.   Operations" ;
+    cov:parentClause webidl:Clause-idl-members ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-tojson-operation a cov:Clause ;
+    cov:clauseNumber "idl-tojson-operation" ;
+    cov:clauseTitle "2.5.3.1.   toJSON" ;
+    cov:parentClause webidl:Clause-idl-operations ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-constructors a cov:Clause ;
+    cov:clauseNumber "idl-constructors" ;
+    cov:clauseTitle "2.5.4.     Constructor operations" ;
+    cov:parentClause webidl:Clause-idl-members ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-stringifiers a cov:Clause ;
+    cov:clauseNumber "idl-stringifiers" ;
+    cov:clauseTitle "2.5.5.   Stringifiers" ;
+    cov:parentClause webidl:Clause-idl-members ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-special-operations a cov:Clause ;
+    cov:clauseNumber "idl-special-operations" ;
+    cov:clauseTitle "2.5.6.   Special operations" ;
+    cov:parentClause webidl:Clause-idl-members ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-indexed-properties a cov:Clause ;
+    cov:clauseNumber "idl-indexed-properties" ;
+    cov:clauseTitle "2.5.6.1.   Indexed properties" ;
+    cov:parentClause webidl:Clause-idl-special-operations ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-named-properties a cov:Clause ;
+    cov:clauseNumber "idl-named-properties" ;
+    cov:clauseTitle "2.5.6.2.   Named properties" ;
+    cov:parentClause webidl:Clause-idl-special-operations ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-static-attributes-and-operations a cov:Clause ;
+    cov:clauseNumber "idl-static-attributes-and-operations" ;
+    cov:clauseTitle "2.5.7.   Static attributes and operations" ;
+    cov:parentClause webidl:Clause-idl-members ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-overloading a cov:Clause ;
+    cov:clauseNumber "idl-overloading" ;
+    cov:clauseTitle "2.5.8.   Overloading" ;
+    cov:parentClause webidl:Clause-idl-members ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-overloading-vs-union a cov:Clause ;
+    cov:clauseNumber "idl-overloading-vs-union" ;
+    cov:clauseTitle "2.5.8.1.   Overloading vs. union types" ;
+    cov:parentClause webidl:Clause-idl-overloading ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-iterable a cov:Clause ;
+    cov:clauseNumber "idl-iterable" ;
+    cov:clauseTitle "2.5.9.   Iterable declarations" ;
+    cov:parentClause webidl:Clause-idl-members ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-async-iterable-declaration a cov:Clause ;
+    cov:clauseNumber "idl-async-iterable-declaration" ;
+    cov:clauseTitle "2.5.10.     Asynchronously iterable declarations" ;
+    cov:parentClause webidl:Clause-idl-members ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-maplike a cov:Clause ;
+    cov:clauseNumber "idl-maplike" ;
+    cov:clauseTitle "2.5.11.   Maplike declarations" ;
+    cov:parentClause webidl:Clause-idl-members ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-setlike a cov:Clause ;
+    cov:clauseNumber "idl-setlike" ;
+    cov:clauseTitle "2.5.12.   Setlike declarations" ;
+    cov:parentClause webidl:Clause-idl-members ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-namespaces a cov:Clause ;
+    cov:clauseNumber "idl-namespaces" ;
+    cov:clauseTitle "2.6.   Namespaces" ;
+    cov:parentClause webidl:Clause-idl ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-dictionaries a cov:Clause ;
+    cov:clauseNumber "idl-dictionaries" ;
+    cov:clauseTitle "2.7.   Dictionaries" ;
+    cov:parentClause webidl:Clause-idl ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-exceptions a cov:Clause ;
+    cov:clauseNumber "idl-exceptions" ;
+    cov:clauseTitle "2.8.   Exceptions" ;
+    cov:parentClause webidl:Clause-idl ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-DOMException-error-names a cov:Clause ;
+    cov:clauseNumber "idl-DOMException-error-names" ;
+    cov:clauseTitle "2.8.1.   Base   DOMException   error names" ;
+    cov:parentClause webidl:Clause-idl-exceptions ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-DOMException-derived-interfaces a cov:Clause ;
+    cov:clauseNumber "idl-DOMException-derived-interfaces" ;
+    cov:clauseTitle "2.8.2.     DOMException   derived interfaces" ;
+    cov:parentClause webidl:Clause-idl-exceptions ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-DOMException-derived-predefineds a cov:Clause ;
+    cov:clauseNumber "idl-DOMException-derived-predefineds" ;
+    cov:clauseTitle "2.8.3.     Predefined   DOMException   derived interfaces" ;
+    cov:parentClause webidl:Clause-idl-exceptions ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-enums a cov:Clause ;
+    cov:clauseNumber "idl-enums" ;
+    cov:clauseTitle "2.9.   Enumerations" ;
+    cov:parentClause webidl:Clause-idl ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-callback-functions a cov:Clause ;
+    cov:clauseNumber "idl-callback-functions" ;
+    cov:clauseTitle "2.10.   Callback functions" ;
+    cov:parentClause webidl:Clause-idl ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-typedefs a cov:Clause ;
+    cov:clauseNumber "idl-typedefs" ;
+    cov:clauseTitle "2.11.   Typedefs" ;
+    cov:parentClause webidl:Clause-idl ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-objects a cov:Clause ;
+    cov:clauseNumber "idl-objects" ;
+    cov:clauseTitle "2.12.   Objects implementing interfaces" ;
+    cov:parentClause webidl:Clause-idl ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-types a cov:Clause ;
+    cov:clauseNumber "idl-types" ;
+    cov:clauseTitle "2.13.   Types" ;
+    cov:parentClause webidl:Clause-idl ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-any a cov:Clause ;
+    cov:clauseNumber "idl-any" ;
+    cov:clauseTitle "2.13.1.     any" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-undefined a cov:Clause ;
+    cov:clauseNumber "idl-undefined" ;
+    cov:clauseTitle "2.13.2.     undefined" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-boolean a cov:Clause ;
+    cov:clauseNumber "idl-boolean" ;
+    cov:clauseTitle "2.13.3.     boolean" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-byte a cov:Clause ;
+    cov:clauseNumber "idl-byte" ;
+    cov:clauseTitle "2.13.4.     byte" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-octet a cov:Clause ;
+    cov:clauseNumber "idl-octet" ;
+    cov:clauseTitle "2.13.5.     octet" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-short a cov:Clause ;
+    cov:clauseNumber "idl-short" ;
+    cov:clauseTitle "2.13.6.     short" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-unsigned-short a cov:Clause ;
+    cov:clauseNumber "idl-unsigned-short" ;
+    cov:clauseTitle "2.13.7.     unsigned short" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-long a cov:Clause ;
+    cov:clauseNumber "idl-long" ;
+    cov:clauseTitle "2.13.8.     long" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-unsigned-long a cov:Clause ;
+    cov:clauseNumber "idl-unsigned-long" ;
+    cov:clauseTitle "2.13.9.     unsigned long" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-long-long a cov:Clause ;
+    cov:clauseNumber "idl-long-long" ;
+    cov:clauseTitle "2.13.10.     long long" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-unsigned-long-long a cov:Clause ;
+    cov:clauseNumber "idl-unsigned-long-long" ;
+    cov:clauseTitle "2.13.11.     unsigned long long" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-float a cov:Clause ;
+    cov:clauseNumber "idl-float" ;
+    cov:clauseTitle "2.13.12.     float" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-unrestricted-float a cov:Clause ;
+    cov:clauseNumber "idl-unrestricted-float" ;
+    cov:clauseTitle "2.13.13.     unrestricted float" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-double a cov:Clause ;
+    cov:clauseNumber "idl-double" ;
+    cov:clauseTitle "2.13.14.     double" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-unrestricted-double a cov:Clause ;
+    cov:clauseNumber "idl-unrestricted-double" ;
+    cov:clauseTitle "2.13.15.     unrestricted double" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-bigint a cov:Clause ;
+    cov:clauseNumber "idl-bigint" ;
+    cov:clauseTitle "2.13.16.   bigint" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-DOMString a cov:Clause ;
+    cov:clauseNumber "idl-DOMString" ;
+    cov:clauseTitle "2.13.17.     DOMString" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-ByteString a cov:Clause ;
+    cov:clauseNumber "idl-ByteString" ;
+    cov:clauseTitle "2.13.18.     ByteString" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-USVString a cov:Clause ;
+    cov:clauseNumber "idl-USVString" ;
+    cov:clauseTitle "2.13.19.     USVString" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-object a cov:Clause ;
+    cov:clauseNumber "idl-object" ;
+    cov:clauseTitle "2.13.20.     object" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-symbol a cov:Clause ;
+    cov:clauseNumber "idl-symbol" ;
+    cov:clauseTitle "2.13.21.   symbol" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-interface a cov:Clause ;
+    cov:clauseNumber "idl-interface" ;
+    cov:clauseTitle "2.13.22.   Interface types" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-callback-interface a cov:Clause ;
+    cov:clauseNumber "idl-callback-interface" ;
+    cov:clauseTitle "2.13.23.   Callback interface types" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-dictionary a cov:Clause ;
+    cov:clauseNumber "idl-dictionary" ;
+    cov:clauseTitle "2.13.24.   Dictionary types" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-enumeration a cov:Clause ;
+    cov:clauseNumber "idl-enumeration" ;
+    cov:clauseTitle "2.13.25.   Enumeration types" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-callback-function a cov:Clause ;
+    cov:clauseNumber "idl-callback-function" ;
+    cov:clauseTitle "2.13.26.   Callback function types" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-nullable-type a cov:Clause ;
+    cov:clauseNumber "idl-nullable-type" ;
+    cov:clauseTitle "2.13.27.   Nullable types —  T ?" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-sequence a cov:Clause ;
+    cov:clauseNumber "idl-sequence" ;
+    cov:clauseTitle "2.13.28.     Sequence types — sequence< T >" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-async-iterable-type a cov:Clause ;
+    cov:clauseNumber "idl-async-iterable-type" ;
+    cov:clauseTitle "2.13.29.   Async sequence types — async_sequence< T >" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-record a cov:Clause ;
+    cov:clauseNumber "idl-record" ;
+    cov:clauseTitle "2.13.30.   Record types — record< K ,  V >" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-ref-for-map-getting-the-valuesu2463 a cov:Clause ;
+    cov:clauseNumber "ref-for-map-getting-the-values④" ;
+    cov:clauseTitle "\" id=\"idl-promise\"> 2.13.31.     Promise types — Promise< T >" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-union a cov:Clause ;
+    cov:clauseNumber "idl-union" ;
+    cov:clauseTitle "2.13.32.   Union types" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-annotated-types a cov:Clause ;
+    cov:clauseNumber "idl-annotated-types" ;
+    cov:clauseTitle "2.13.33.   Annotated types" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-buffer-source-types a cov:Clause ;
+    cov:clauseNumber "idl-buffer-source-types" ;
+    cov:clauseTitle "2.13.34.   Buffer source types" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-prod-BufferRelatedType a cov:Clause ;
+    cov:clauseNumber "prod-BufferRelatedType" ;
+    cov:clauseTitle "\" id=\"idl-frozen-array\"> 2.13.35.     Frozen array types — FrozenArray< T >" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-ref-for-sequence-typeu2460u24ea a cov:Clause ;
+    cov:clauseNumber "ref-for-sequence-type①⓪" ;
+    cov:clauseTitle "\" id=\"idl-observable-array\"> 2.13.36.   Observable array types — ObservableArray< T >" ;
+    cov:parentClause webidl:Clause-idl-types ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-extended-attributes a cov:Clause ;
+    cov:clauseNumber "idl-extended-attributes" ;
+    cov:clauseTitle "2.14.   Extended attributes" ;
+    cov:parentClause webidl:Clause-idl ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-javascript-binding a cov:Clause ;
+    cov:clauseNumber "javascript-binding" ;
+    cov:clauseTitle "3.     JavaScript binding" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-environment a cov:Clause ;
+    cov:clauseNumber "js-environment" ;
+    cov:clauseTitle "3.1.     JavaScript environment" ;
+    cov:parentClause webidl:Clause-javascript-binding ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-type-mapping a cov:Clause ;
+    cov:clauseNumber "js-type-mapping" ;
+    cov:clauseTitle "3.2.     JavaScript type mapping" ;
+    cov:parentClause webidl:Clause-javascript-binding ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-any a cov:Clause ;
+    cov:clauseNumber "js-any" ;
+    cov:clauseTitle "3.2.1.     any" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-undefined a cov:Clause ;
+    cov:clauseNumber "js-undefined" ;
+    cov:clauseTitle "3.2.2.           undefined" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-boolean a cov:Clause ;
+    cov:clauseNumber "js-boolean" ;
+    cov:clauseTitle "3.2.3.     boolean" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-integer-types a cov:Clause ;
+    cov:clauseNumber "js-integer-types" ;
+    cov:clauseTitle "3.2.4.     Integer types" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-byte a cov:Clause ;
+    cov:clauseNumber "js-byte" ;
+    cov:clauseTitle "3.2.4.1.     byte" ;
+    cov:parentClause webidl:Clause-js-integer-types ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-octet a cov:Clause ;
+    cov:clauseNumber "js-octet" ;
+    cov:clauseTitle "3.2.4.2.     octet" ;
+    cov:parentClause webidl:Clause-js-integer-types ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-short a cov:Clause ;
+    cov:clauseNumber "js-short" ;
+    cov:clauseTitle "3.2.4.3.     short" ;
+    cov:parentClause webidl:Clause-js-integer-types ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-unsigned-short a cov:Clause ;
+    cov:clauseNumber "js-unsigned-short" ;
+    cov:clauseTitle "3.2.4.4.     unsigned short" ;
+    cov:parentClause webidl:Clause-js-integer-types ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-long a cov:Clause ;
+    cov:clauseNumber "js-long" ;
+    cov:clauseTitle "3.2.4.5.     long" ;
+    cov:parentClause webidl:Clause-js-integer-types ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-unsigned-long a cov:Clause ;
+    cov:clauseNumber "js-unsigned-long" ;
+    cov:clauseTitle "3.2.4.6.     unsigned long" ;
+    cov:parentClause webidl:Clause-js-integer-types ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-long-long a cov:Clause ;
+    cov:clauseNumber "js-long-long" ;
+    cov:clauseTitle "3.2.4.7.     long long" ;
+    cov:parentClause webidl:Clause-js-integer-types ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-unsigned-long-long a cov:Clause ;
+    cov:clauseNumber "js-unsigned-long-long" ;
+    cov:clauseTitle "3.2.4.8.     unsigned long long" ;
+    cov:parentClause webidl:Clause-js-integer-types ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-integer-types-abstract-ops a cov:Clause ;
+    cov:clauseNumber "js-integer-types-abstract-ops" ;
+    cov:clauseTitle "3.2.4.9.     Abstract operations" ;
+    cov:parentClause webidl:Clause-js-integer-types ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-float a cov:Clause ;
+    cov:clauseNumber "js-float" ;
+    cov:clauseTitle "3.2.5.     float" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-unrestricted-float a cov:Clause ;
+    cov:clauseNumber "js-unrestricted-float" ;
+    cov:clauseTitle "3.2.6.     unrestricted float" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-double a cov:Clause ;
+    cov:clauseNumber "js-double" ;
+    cov:clauseTitle "3.2.7.     double" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-unrestricted-double a cov:Clause ;
+    cov:clauseNumber "js-unrestricted-double" ;
+    cov:clauseTitle "3.2.8.     unrestricted double" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-bigint a cov:Clause ;
+    cov:clauseNumber "js-bigint" ;
+    cov:clauseTitle "3.2.9.     bigint" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-DOMString a cov:Clause ;
+    cov:clauseNumber "js-DOMString" ;
+    cov:clauseTitle "3.2.10.     DOMString" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-ByteString a cov:Clause ;
+    cov:clauseNumber "js-ByteString" ;
+    cov:clauseTitle "3.2.11.     ByteString" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-USVString a cov:Clause ;
+    cov:clauseNumber "js-USVString" ;
+    cov:clauseTitle "3.2.12.     USVString" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-object a cov:Clause ;
+    cov:clauseNumber "js-object" ;
+    cov:clauseTitle "3.2.13.     object" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-symbol a cov:Clause ;
+    cov:clauseNumber "js-symbol" ;
+    cov:clauseTitle "3.2.14.     symbol" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-interface a cov:Clause ;
+    cov:clauseNumber "js-interface" ;
+    cov:clauseTitle "3.2.15.     Interface types" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-callback-interface a cov:Clause ;
+    cov:clauseNumber "js-callback-interface" ;
+    cov:clauseTitle "3.2.16.     Callback interface types" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-dictionary a cov:Clause ;
+    cov:clauseNumber "js-dictionary" ;
+    cov:clauseTitle "3.2.17.     Dictionary types" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-enumeration a cov:Clause ;
+    cov:clauseNumber "js-enumeration" ;
+    cov:clauseTitle "3.2.18.     Enumeration types" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-callback-function a cov:Clause ;
+    cov:clauseNumber "js-callback-function" ;
+    cov:clauseTitle "3.2.19.     Callback function types" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-nullable-type a cov:Clause ;
+    cov:clauseNumber "js-nullable-type" ;
+    cov:clauseTitle "3.2.20.     Nullable types —  T ?" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-sequence a cov:Clause ;
+    cov:clauseNumber "js-sequence" ;
+    cov:clauseTitle "3.2.21.     Sequences — sequence< T >" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-create-sequence-from-iterable a cov:Clause ;
+    cov:clauseNumber "create-sequence-from-iterable" ;
+    cov:clauseTitle "3.2.21.1.   Creating a sequence from an iterable" ;
+    cov:parentClause webidl:Clause-js-sequence ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-async-iterable a cov:Clause ;
+    cov:clauseNumber "js-async-iterable" ;
+    cov:clauseTitle "3.2.22.   Async sequences — async_sequence< T >" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-async-sequence-iteration a cov:Clause ;
+    cov:clauseNumber "js-async-sequence-iteration" ;
+    cov:clauseTitle "3.2.22.1.   Iterating async sequences" ;
+    cov:parentClause webidl:Clause-js-async-iterable ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-record a cov:Clause ;
+    cov:clauseNumber "js-record" ;
+    cov:clauseTitle "3.2.23.     Records — record< K ,  V >" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-promise a cov:Clause ;
+    cov:clauseNumber "js-promise" ;
+    cov:clauseTitle "3.2.24.     Promise types — Promise< T >" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-promise-manipulation a cov:Clause ;
+    cov:clauseNumber "js-promise-manipulation" ;
+    cov:clauseTitle "3.2.24.1.     Creating and manipulating Promises" ;
+    cov:parentClause webidl:Clause-js-promise ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-promise-examples a cov:Clause ;
+    cov:clauseNumber "js-promise-examples" ;
+    cov:clauseTitle "3.2.24.2.     Examples" ;
+    cov:parentClause webidl:Clause-js-promise ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-union a cov:Clause ;
+    cov:clauseNumber "js-union" ;
+    cov:clauseTitle "3.2.25.     Union types" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-buffer-source-types a cov:Clause ;
+    cov:clauseNumber "js-buffer-source-types" ;
+    cov:clauseTitle "3.2.26.     Buffer source types" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-frozen-array a cov:Clause ;
+    cov:clauseNumber "js-frozen-array" ;
+    cov:clauseTitle "3.2.27.     Frozen arrays — FrozenArray< T >" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-create-frozen-array-from-iterable a cov:Clause ;
+    cov:clauseNumber "create-frozen-array-from-iterable" ;
+    cov:clauseTitle "3.2.27.1.   Creating a frozen array from an iterable" ;
+    cov:parentClause webidl:Clause-js-frozen-array ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-observable-array a cov:Clause ;
+    cov:clauseNumber "js-observable-array" ;
+    cov:clauseTitle "3.2.28.     Observable arrays — ObservableArray< T >" ;
+    cov:parentClause webidl:Clause-js-type-mapping ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-extended-attributes a cov:Clause ;
+    cov:clauseNumber "js-extended-attributes" ;
+    cov:clauseTitle "3.3.     Extended attributes" ;
+    cov:parentClause webidl:Clause-javascript-binding ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-AllowResizable a cov:Clause ;
+    cov:clauseNumber "AllowResizable" ;
+    cov:clauseTitle "3.3.1.   [AllowResizable]" ;
+    cov:parentClause webidl:Clause-js-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-AllowShared a cov:Clause ;
+    cov:clauseNumber "AllowShared" ;
+    cov:clauseTitle "3.3.2.   [AllowShared]" ;
+    cov:parentClause webidl:Clause-js-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-Clamp a cov:Clause ;
+    cov:clauseNumber "Clamp" ;
+    cov:clauseTitle "3.3.3.   [Clamp]" ;
+    cov:parentClause webidl:Clause-js-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-CrossOriginIsolated a cov:Clause ;
+    cov:clauseNumber "CrossOriginIsolated" ;
+    cov:clauseTitle "3.3.4.   [CrossOriginIsolated]" ;
+    cov:parentClause webidl:Clause-js-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-Default a cov:Clause ;
+    cov:clauseNumber "Default" ;
+    cov:clauseTitle "3.3.5.   [Default]" ;
+    cov:parentClause webidl:Clause-js-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-EnforceRange a cov:Clause ;
+    cov:clauseNumber "EnforceRange" ;
+    cov:clauseTitle "3.3.6.   [EnforceRange]" ;
+    cov:parentClause webidl:Clause-js-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-Exposed a cov:Clause ;
+    cov:clauseNumber "Exposed" ;
+    cov:clauseTitle "3.3.7.   [Exposed]" ;
+    cov:parentClause webidl:Clause-js-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-Global a cov:Clause ;
+    cov:clauseNumber "Global" ;
+    cov:clauseTitle "3.3.8.     [Global]" ;
+    cov:parentClause webidl:Clause-js-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-NewObject a cov:Clause ;
+    cov:clauseNumber "NewObject" ;
+    cov:clauseTitle "3.3.9.   [NewObject]" ;
+    cov:parentClause webidl:Clause-js-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-PutForwards a cov:Clause ;
+    cov:clauseNumber "PutForwards" ;
+    cov:clauseTitle "3.3.10.   [PutForwards]" ;
+    cov:parentClause webidl:Clause-js-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-Replaceable a cov:Clause ;
+    cov:clauseNumber "Replaceable" ;
+    cov:clauseTitle "3.3.11.   [Replaceable]" ;
+    cov:parentClause webidl:Clause-js-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-SameObject a cov:Clause ;
+    cov:clauseNumber "SameObject" ;
+    cov:clauseTitle "3.3.12.   [SameObject]" ;
+    cov:parentClause webidl:Clause-js-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-SecureContext a cov:Clause ;
+    cov:clauseNumber "SecureContext" ;
+    cov:clauseTitle "3.3.13.   [SecureContext]" ;
+    cov:parentClause webidl:Clause-js-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-Unscopable a cov:Clause ;
+    cov:clauseNumber "Unscopable" ;
+    cov:clauseTitle "3.3.14.   [Unscopable]" ;
+    cov:parentClause webidl:Clause-js-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-legacy-extended-attributes a cov:Clause ;
+    cov:clauseNumber "js-legacy-extended-attributes" ;
+    cov:clauseTitle "3.4.     Legacy extended attributes" ;
+    cov:parentClause webidl:Clause-javascript-binding ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-LegacyFactoryFunction a cov:Clause ;
+    cov:clauseNumber "LegacyFactoryFunction" ;
+    cov:clauseTitle "3.4.1.     [LegacyFactoryFunction]" ;
+    cov:parentClause webidl:Clause-js-legacy-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-LegacyLenientSetter a cov:Clause ;
+    cov:clauseNumber "LegacyLenientSetter" ;
+    cov:clauseTitle "3.4.2.     [LegacyLenientSetter]" ;
+    cov:parentClause webidl:Clause-js-legacy-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-LegacyLenientThis a cov:Clause ;
+    cov:clauseNumber "LegacyLenientThis" ;
+    cov:clauseTitle "3.4.3.     [LegacyLenientThis]" ;
+    cov:parentClause webidl:Clause-js-legacy-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-LegacyNamespace a cov:Clause ;
+    cov:clauseNumber "LegacyNamespace" ;
+    cov:clauseTitle "3.4.4.   [LegacyNamespace]" ;
+    cov:parentClause webidl:Clause-js-legacy-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-LegacyNoInterfaceObject a cov:Clause ;
+    cov:clauseNumber "LegacyNoInterfaceObject" ;
+    cov:clauseTitle "3.4.5.     [LegacyNoInterfaceObject]" ;
+    cov:parentClause webidl:Clause-js-legacy-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-LegacyNullToEmptyString a cov:Clause ;
+    cov:clauseNumber "LegacyNullToEmptyString" ;
+    cov:clauseTitle "3.4.6.     [LegacyNullToEmptyString]" ;
+    cov:parentClause webidl:Clause-js-legacy-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-LegacyOverrideBuiltIns a cov:Clause ;
+    cov:clauseNumber "LegacyOverrideBuiltIns" ;
+    cov:clauseTitle "3.4.7.     [LegacyOverrideBuiltIns]" ;
+    cov:parentClause webidl:Clause-js-legacy-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-LegacyTreatNonObjectAsNull a cov:Clause ;
+    cov:clauseNumber "LegacyTreatNonObjectAsNull" ;
+    cov:clauseTitle "3.4.8.     [LegacyTreatNonObjectAsNull]" ;
+    cov:parentClause webidl:Clause-js-legacy-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-LegacyUnenumerableNamedProperties a cov:Clause ;
+    cov:clauseNumber "LegacyUnenumerableNamedProperties" ;
+    cov:clauseTitle "3.4.9.   [LegacyUnenumerableNamedProperties]" ;
+    cov:parentClause webidl:Clause-js-legacy-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-LegacyUnforgeable a cov:Clause ;
+    cov:clauseNumber "LegacyUnforgeable" ;
+    cov:clauseTitle "3.4.10.     [LegacyUnforgeable]" ;
+    cov:parentClause webidl:Clause-js-legacy-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-LegacyWindowAlias a cov:Clause ;
+    cov:clauseNumber "LegacyWindowAlias" ;
+    cov:clauseTitle "3.4.11.   [LegacyWindowAlias]" ;
+    cov:parentClause webidl:Clause-js-legacy-extended-attributes ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-security a cov:Clause ;
+    cov:clauseNumber "js-security" ;
+    cov:clauseTitle "3.5.     Security" ;
+    cov:parentClause webidl:Clause-javascript-binding ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-overloads a cov:Clause ;
+    cov:clauseNumber "js-overloads" ;
+    cov:clauseTitle "3.6.     Overload resolution algorithm" ;
+    cov:parentClause webidl:Clause-javascript-binding ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-interfaces a cov:Clause ;
+    cov:clauseNumber "js-interfaces" ;
+    cov:clauseTitle "3.7.     Interfaces" ;
+    cov:parentClause webidl:Clause-javascript-binding ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-interface-object a cov:Clause ;
+    cov:clauseNumber "interface-object" ;
+    cov:clauseTitle "3.7.1.       Interface object" ;
+    cov:parentClause webidl:Clause-js-interfaces ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-legacy-factory-functions a cov:Clause ;
+    cov:clauseNumber "legacy-factory-functions" ;
+    cov:clauseTitle "3.7.2.     Legacy factory functions" ;
+    cov:parentClause webidl:Clause-js-interfaces ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-interface-prototype-object a cov:Clause ;
+    cov:clauseNumber "interface-prototype-object" ;
+    cov:clauseTitle "3.7.3.   Interface prototype object" ;
+    cov:parentClause webidl:Clause-js-interfaces ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-named-properties-object a cov:Clause ;
+    cov:clauseNumber "named-properties-object" ;
+    cov:clauseTitle "3.7.4.   Named properties object" ;
+    cov:parentClause webidl:Clause-js-interfaces ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-named-properties-object-getownproperty a cov:Clause ;
+    cov:clauseNumber "named-properties-object-getownproperty" ;
+    cov:clauseTitle "3.7.4.1.   [[GetOwnProperty]]" ;
+    cov:parentClause webidl:Clause-named-properties-object ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-named-properties-object-defineownproperty a cov:Clause ;
+    cov:clauseNumber "named-properties-object-defineownproperty" ;
+    cov:clauseTitle "3.7.4.2.   [[DefineOwnProperty]]" ;
+    cov:parentClause webidl:Clause-named-properties-object ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-named-properties-object-delete a cov:Clause ;
+    cov:clauseNumber "named-properties-object-delete" ;
+    cov:clauseTitle "3.7.4.3.   [[Delete]]" ;
+    cov:parentClause webidl:Clause-named-properties-object ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-named-properties-object-setprototypeof a cov:Clause ;
+    cov:clauseNumber "named-properties-object-setprototypeof" ;
+    cov:clauseTitle "3.7.4.4.   [[SetPrototypeOf]]" ;
+    cov:parentClause webidl:Clause-named-properties-object ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-named-properties-object-preventextensions a cov:Clause ;
+    cov:clauseNumber "named-properties-object-preventextensions" ;
+    cov:clauseTitle "3.7.4.5.   [[PreventExtensions]]" ;
+    cov:parentClause webidl:Clause-named-properties-object ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-constants a cov:Clause ;
+    cov:clauseNumber "js-constants" ;
+    cov:clauseTitle "3.7.5.     Constants" ;
+    cov:parentClause webidl:Clause-js-interfaces ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-attributes a cov:Clause ;
+    cov:clauseNumber "js-attributes" ;
+    cov:clauseTitle "3.7.6.     Attributes" ;
+    cov:parentClause webidl:Clause-js-interfaces ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-operations a cov:Clause ;
+    cov:clauseNumber "js-operations" ;
+    cov:clauseTitle "3.7.7.     Operations" ;
+    cov:parentClause webidl:Clause-js-interfaces ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-default-operations a cov:Clause ;
+    cov:clauseNumber "js-default-operations" ;
+    cov:clauseTitle "3.7.7.1.     Default operations" ;
+    cov:parentClause webidl:Clause-js-operations ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-default-tojson a cov:Clause ;
+    cov:clauseNumber "js-default-tojson" ;
+    cov:clauseTitle "3.7.7.1.1.     Default toJSON operation" ;
+    cov:parentClause webidl:Clause-js-default-operations ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-stringifier a cov:Clause ;
+    cov:clauseNumber "js-stringifier" ;
+    cov:clauseTitle "3.7.8.     Stringifiers" ;
+    cov:parentClause webidl:Clause-js-interfaces ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-iterable a cov:Clause ;
+    cov:clauseNumber "js-iterable" ;
+    cov:clauseTitle "3.7.9.     Iterable declarations" ;
+    cov:parentClause webidl:Clause-js-interfaces ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-default-iterator-object a cov:Clause ;
+    cov:clauseNumber "js-default-iterator-object" ;
+    cov:clauseTitle "3.7.9.1.     Default iterator objects" ;
+    cov:parentClause webidl:Clause-js-iterable ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-iterator-prototype-object a cov:Clause ;
+    cov:clauseNumber "js-iterator-prototype-object" ;
+    cov:clauseTitle "3.7.9.2.     Iterator prototype object" ;
+    cov:parentClause webidl:Clause-js-iterable ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-asynchronous-iterable a cov:Clause ;
+    cov:clauseNumber "js-asynchronous-iterable" ;
+    cov:clauseTitle "3.7.10.     Asynchronous iterable declarations" ;
+    cov:parentClause webidl:Clause-js-interfaces ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-default-asynchronous-iterator-object a cov:Clause ;
+    cov:clauseNumber "js-default-asynchronous-iterator-object" ;
+    cov:clauseTitle "3.7.10.1.     Default asynchronous iterator objects" ;
+    cov:parentClause webidl:Clause-js-asynchronous-iterable ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-asynchronous-iterator-prototype-object a cov:Clause ;
+    cov:clauseNumber "js-asynchronous-iterator-prototype-object" ;
+    cov:clauseTitle "3.7.10.2.     Asynchronous iterator prototype object" ;
+    cov:parentClause webidl:Clause-js-asynchronous-iterable ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-maplike a cov:Clause ;
+    cov:clauseNumber "js-maplike" ;
+    cov:clauseTitle "3.7.11.     Maplike declarations" ;
+    cov:parentClause webidl:Clause-js-interfaces ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-map-size a cov:Clause ;
+    cov:clauseNumber "js-map-size" ;
+    cov:clauseTitle "3.7.11.1.     size" ;
+    cov:parentClause webidl:Clause-js-maplike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-map-iterator a cov:Clause ;
+    cov:clauseNumber "js-map-iterator" ;
+    cov:clauseTitle "3.7.11.2.         %Symbol.iterator%" ;
+    cov:parentClause webidl:Clause-js-maplike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-map-entries a cov:Clause ;
+    cov:clauseNumber "js-map-entries" ;
+    cov:clauseTitle "3.7.11.3.     entries" ;
+    cov:parentClause webidl:Clause-js-maplike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-map-keys a cov:Clause ;
+    cov:clauseNumber "js-map-keys" ;
+    cov:clauseTitle "3.7.11.4.       keys" ;
+    cov:parentClause webidl:Clause-js-maplike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-map-values a cov:Clause ;
+    cov:clauseNumber "js-map-values" ;
+    cov:clauseTitle "3.7.11.5.     values" ;
+    cov:parentClause webidl:Clause-js-maplike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-map-forEach a cov:Clause ;
+    cov:clauseNumber "js-map-forEach" ;
+    cov:clauseTitle "3.7.11.6.       forEach" ;
+    cov:parentClause webidl:Clause-js-maplike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-map-get a cov:Clause ;
+    cov:clauseNumber "js-map-get" ;
+    cov:clauseTitle "3.7.11.7.       get" ;
+    cov:parentClause webidl:Clause-js-maplike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-map-has a cov:Clause ;
+    cov:clauseNumber "js-map-has" ;
+    cov:clauseTitle "3.7.11.8.     has" ;
+    cov:parentClause webidl:Clause-js-maplike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-map-set a cov:Clause ;
+    cov:clauseNumber "js-map-set" ;
+    cov:clauseTitle "3.7.11.9.     set" ;
+    cov:parentClause webidl:Clause-js-maplike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-map-delete a cov:Clause ;
+    cov:clauseNumber "js-map-delete" ;
+    cov:clauseTitle "3.7.11.10.     delete" ;
+    cov:parentClause webidl:Clause-js-maplike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-map-clear a cov:Clause ;
+    cov:clauseNumber "js-map-clear" ;
+    cov:clauseTitle "3.7.11.11.     clear" ;
+    cov:parentClause webidl:Clause-js-maplike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-setlike a cov:Clause ;
+    cov:clauseNumber "js-setlike" ;
+    cov:clauseTitle "3.7.12.     Setlike declarations" ;
+    cov:parentClause webidl:Clause-js-interfaces ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-set-size a cov:Clause ;
+    cov:clauseNumber "js-set-size" ;
+    cov:clauseTitle "3.7.12.1.     size" ;
+    cov:parentClause webidl:Clause-js-setlike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-set-iterator a cov:Clause ;
+    cov:clauseNumber "js-set-iterator" ;
+    cov:clauseTitle "3.7.12.2.     %Symbol.iterator%" ;
+    cov:parentClause webidl:Clause-js-setlike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-set-entries a cov:Clause ;
+    cov:clauseNumber "js-set-entries" ;
+    cov:clauseTitle "3.7.12.3.       entries" ;
+    cov:parentClause webidl:Clause-js-setlike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-set-keys a cov:Clause ;
+    cov:clauseNumber "js-set-keys" ;
+    cov:clauseTitle "3.7.12.4.     keys" ;
+    cov:parentClause webidl:Clause-js-setlike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-set-values a cov:Clause ;
+    cov:clauseNumber "js-set-values" ;
+    cov:clauseTitle "3.7.12.5.     values" ;
+    cov:parentClause webidl:Clause-js-setlike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-set-forEach a cov:Clause ;
+    cov:clauseNumber "js-set-forEach" ;
+    cov:clauseTitle "3.7.12.6.     forEach" ;
+    cov:parentClause webidl:Clause-js-setlike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-set-has a cov:Clause ;
+    cov:clauseNumber "js-set-has" ;
+    cov:clauseTitle "3.7.12.7.     has" ;
+    cov:parentClause webidl:Clause-js-setlike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-set-add a cov:Clause ;
+    cov:clauseNumber "js-set-add" ;
+    cov:clauseTitle "3.7.12.8.       add" ;
+    cov:parentClause webidl:Clause-js-setlike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-set-delete a cov:Clause ;
+    cov:clauseNumber "js-set-delete" ;
+    cov:clauseTitle "3.7.12.9.     delete" ;
+    cov:parentClause webidl:Clause-js-setlike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-set-clear a cov:Clause ;
+    cov:clauseNumber "js-set-clear" ;
+    cov:clauseTitle "3.7.12.10.     clear" ;
+    cov:parentClause webidl:Clause-js-setlike ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-platform-objects a cov:Clause ;
+    cov:clauseNumber "js-platform-objects" ;
+    cov:clauseTitle "3.8.     Platform objects implementing interfaces" ;
+    cov:parentClause webidl:Clause-javascript-binding ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-platform-object-setprototypeof a cov:Clause ;
+    cov:clauseNumber "platform-object-setprototypeof" ;
+    cov:clauseTitle "3.8.1.     [[SetPrototypeOf]]" ;
+    cov:parentClause webidl:Clause-js-platform-objects ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-legacy-platform-objects a cov:Clause ;
+    cov:clauseNumber "js-legacy-platform-objects" ;
+    cov:clauseTitle "3.9.       Legacy platform objects" ;
+    cov:parentClause webidl:Clause-javascript-binding ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-legacy-platform-object-getownproperty a cov:Clause ;
+    cov:clauseNumber "legacy-platform-object-getownproperty" ;
+    cov:clauseTitle "3.9.1.     [[GetOwnProperty]]" ;
+    cov:parentClause webidl:Clause-js-legacy-platform-objects ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-legacy-platform-object-set a cov:Clause ;
+    cov:clauseNumber "legacy-platform-object-set" ;
+    cov:clauseTitle "3.9.2.     [[Set]]" ;
+    cov:parentClause webidl:Clause-js-legacy-platform-objects ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-legacy-platform-object-defineownproperty a cov:Clause ;
+    cov:clauseNumber "legacy-platform-object-defineownproperty" ;
+    cov:clauseTitle "3.9.3.     [[DefineOwnProperty]]" ;
+    cov:parentClause webidl:Clause-js-legacy-platform-objects ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-legacy-platform-object-delete a cov:Clause ;
+    cov:clauseNumber "legacy-platform-object-delete" ;
+    cov:clauseTitle "3.9.4.     [[Delete]]" ;
+    cov:parentClause webidl:Clause-js-legacy-platform-objects ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-legacy-platform-object-preventextensions a cov:Clause ;
+    cov:clauseNumber "legacy-platform-object-preventextensions" ;
+    cov:clauseTitle "3.9.5.     [[PreventExtensions]]" ;
+    cov:parentClause webidl:Clause-js-legacy-platform-objects ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-legacy-platform-object-ownpropertykeys a cov:Clause ;
+    cov:clauseNumber "legacy-platform-object-ownpropertykeys" ;
+    cov:clauseTitle "3.9.6.       [[OwnPropertyKeys]]" ;
+    cov:parentClause webidl:Clause-js-legacy-platform-objects ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-legacy-platform-object-abstract-ops a cov:Clause ;
+    cov:clauseNumber "legacy-platform-object-abstract-ops" ;
+    cov:clauseTitle "3.9.7.   Abstract operations" ;
+    cov:parentClause webidl:Clause-js-legacy-platform-objects ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-observable-arrays a cov:Clause ;
+    cov:clauseNumber "js-observable-arrays" ;
+    cov:clauseTitle "3.10.     Observable array exotic objects" ;
+    cov:parentClause webidl:Clause-javascript-binding ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-observable-array-defineProperty a cov:Clause ;
+    cov:clauseNumber "js-observable-array-defineProperty" ;
+    cov:clauseTitle "3.10.1.      defineProperty" ;
+    cov:parentClause webidl:Clause-js-observable-arrays ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-observable-array-deleteProperty a cov:Clause ;
+    cov:clauseNumber "js-observable-array-deleteProperty" ;
+    cov:clauseTitle "3.10.2.      deleteProperty" ;
+    cov:parentClause webidl:Clause-js-observable-arrays ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-observable-array-get a cov:Clause ;
+    cov:clauseNumber "js-observable-array-get" ;
+    cov:clauseTitle "3.10.3.      get" ;
+    cov:parentClause webidl:Clause-js-observable-arrays ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-observable-array-getOwnPropertyDescriptor a cov:Clause ;
+    cov:clauseNumber "js-observable-array-getOwnPropertyDescriptor" ;
+    cov:clauseTitle "3.10.4.      getOwnPropertyDescriptor" ;
+    cov:parentClause webidl:Clause-js-observable-arrays ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-observable-array-has a cov:Clause ;
+    cov:clauseNumber "js-observable-array-has" ;
+    cov:clauseTitle "3.10.5.      has" ;
+    cov:parentClause webidl:Clause-js-observable-arrays ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-observable-array-ownKeys a cov:Clause ;
+    cov:clauseNumber "js-observable-array-ownKeys" ;
+    cov:clauseTitle "3.10.6.      ownKeys" ;
+    cov:parentClause webidl:Clause-js-observable-arrays ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-observable-array-preventExtensions a cov:Clause ;
+    cov:clauseNumber "js-observable-array-preventExtensions" ;
+    cov:clauseTitle "3.10.7.      preventExtensions" ;
+    cov:parentClause webidl:Clause-js-observable-arrays ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-observable-array-set a cov:Clause ;
+    cov:clauseNumber "js-observable-array-set" ;
+    cov:clauseTitle "3.10.8.      set" ;
+    cov:parentClause webidl:Clause-js-observable-arrays ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-observable-array-abstract-operations a cov:Clause ;
+    cov:clauseNumber "js-observable-array-abstract-operations" ;
+    cov:clauseTitle "3.10.9.     Abstract operations" ;
+    cov:parentClause webidl:Clause-js-observable-arrays ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-user-objects a cov:Clause ;
+    cov:clauseNumber "js-user-objects" ;
+    cov:clauseTitle "3.11.     Callback interfaces" ;
+    cov:parentClause webidl:Clause-javascript-binding ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-legacy-callback-interface-object a cov:Clause ;
+    cov:clauseNumber "legacy-callback-interface-object" ;
+    cov:clauseTitle "3.11.1.   Legacy callback interface object" ;
+    cov:parentClause webidl:Clause-js-user-objects ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-invoking-callback-functions a cov:Clause ;
+    cov:clauseNumber "js-invoking-callback-functions" ;
+    cov:clauseTitle "3.12.     Invoking callback functions" ;
+    cov:parentClause webidl:Clause-javascript-binding ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-namespaces a cov:Clause ;
+    cov:clauseNumber "js-namespaces" ;
+    cov:clauseTitle "3.13.     Namespaces" ;
+    cov:parentClause webidl:Clause-javascript-binding ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-namespace-object a cov:Clause ;
+    cov:clauseNumber "namespace-object" ;
+    cov:clauseTitle "3.13.1.   Namespace object" ;
+    cov:parentClause webidl:Clause-js-namespaces ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-DOMException-specialness a cov:Clause ;
+    cov:clauseNumber "js-DOMException-specialness" ;
+    cov:clauseTitle "3.14.1.           DOMException   custom bindings" ;
+    cov:parentClause webidl:Clause-js-exceptions ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-exception-objects a cov:Clause ;
+    cov:clauseNumber "js-exception-objects" ;
+    cov:clauseTitle "3.14.2.     Exception objects" ;
+    cov:parentClause webidl:Clause-js-exceptions ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-creating-throwing-exceptions a cov:Clause ;
+    cov:clauseNumber "js-creating-throwing-exceptions" ;
+    cov:clauseTitle "3.14.3.     Creating and throwing exceptions" ;
+    cov:parentClause webidl:Clause-js-exceptions ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-js-handling-exceptions a cov:Clause ;
+    cov:clauseNumber "js-handling-exceptions" ;
+    cov:clauseTitle "3.14.4.     Handling exceptions" ;
+    cov:parentClause webidl:Clause-js-exceptions ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-common a cov:Clause ;
+    cov:clauseNumber "common" ;
+    cov:clauseTitle "4.   Common definitions" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-ArrayBufferView a cov:Clause ;
+    cov:clauseNumber "ArrayBufferView" ;
+    cov:clauseTitle "4.1.     ArrayBufferView" ;
+    cov:parentClause webidl:Clause-common ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-BufferSource a cov:Clause ;
+    cov:clauseNumber "BufferSource" ;
+    cov:clauseTitle "4.2.     BufferSource" ;
+    cov:parentClause webidl:Clause-common ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-AllowSharedBufferSource a cov:Clause ;
+    cov:clauseNumber "AllowSharedBufferSource" ;
+    cov:clauseTitle "4.3.   AllowSharedBufferSource" ;
+    cov:parentClause webidl:Clause-common ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-idl-DOMException a cov:Clause ;
+    cov:clauseNumber "idl-DOMException" ;
+    cov:clauseTitle "4.4.     DOMException" ;
+    cov:parentClause webidl:Clause-common ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-Function a cov:Clause ;
+    cov:clauseNumber "Function" ;
+    cov:clauseTitle "4.5.     Function" ;
+    cov:parentClause webidl:Clause-common ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-VoidFunction a cov:Clause ;
+    cov:clauseNumber "VoidFunction" ;
+    cov:clauseTitle "4.6.   VoidFunction" ;
+    cov:parentClause webidl:Clause-common ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-extensibility a cov:Clause ;
+    cov:clauseNumber "extensibility" ;
+    cov:clauseTitle "5.   Extensibility" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-legacy-constructs a cov:Clause ;
+    cov:clauseNumber "legacy-constructs" ;
+    cov:clauseTitle "6.   Legacy constructs" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-referencing a cov:Clause ;
+    cov:clauseNumber "referencing" ;
+    cov:clauseTitle "7.   Referencing this specification" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-priv-sec a cov:Clause ;
+    cov:clauseNumber "priv-sec" ;
+    cov:clauseTitle "8.   Privacy and Security Considerations" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-acknowledgements a cov:Clause ;
+    cov:clauseNumber "acknowledgements" ;
+    cov:clauseTitle "Acknowledgments" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-idl-grammar a cov:Clause ;
+    cov:clauseNumber "idl-grammar" ;
+    cov:clauseTitle "IDL grammar" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-conventions a cov:Clause ;
+    cov:clauseNumber "conventions" ;
+    cov:clauseTitle "Document conventions" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-conformance a cov:Clause ;
+    cov:clauseNumber "conformance" ;
+    cov:clauseTitle "Conformance" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true .
+
+webidl:Clause-ipr a cov:Clause ;
+    cov:clauseNumber "ipr" ;
+    cov:clauseTitle "Intellectual property rights" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-index-defined-here a cov:Clause ;
+    cov:clauseNumber "index-defined-here" ;
+    cov:clauseTitle "Terms defined by this specification" ;
+    cov:parentClause webidl:Clause-index ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-index-defined-elsewhere a cov:Clause ;
+    cov:clauseNumber "index-defined-elsewhere" ;
+    cov:clauseTitle "Terms defined by reference" ;
+    cov:parentClause webidl:Clause-index ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-normative a cov:Clause ;
+    cov:clauseNumber "normative" ;
+    cov:clauseTitle "Normative References" ;
+    cov:parentClause webidl:Clause-references ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-informative a cov:Clause ;
+    cov:clauseNumber "informative" ;
+    cov:clauseTitle "Non-Normative References" ;
+    cov:parentClause webidl:Clause-references ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+
+webidl:Clause-idl-index a cov:Clause ;
+    cov:clauseNumber "idl-index" ;
+    cov:clauseTitle "IDL Index" ;
+    cov:parentClause webidl:Clause-title ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false .
+

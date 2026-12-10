@@ -1,0 +1,74 @@
+@prefix webidl: <https://hiltonroscoe.com/ns/gufo/webidl#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+dct:license a owl:AnnotationProperty .
+
+# Citation-record module. A reasoned spine does not import this vocabulary.
+# The properties are restated at the citation IRIs so this file is OWL 2 DL
+# on its own. They are not declared in the Web IDL namespace.
+# This module does not owl:imports a cited ontology.
+
+<https://hiltonroscoe.com/ns/gufo/webidl#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <http://purl.org/nemo/gufo#> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    dc:title "gUFO-Web IDL citation records"@en ;
+    rdfs:comment "Edition strings for the rows in docs/clause-map.md. Bookkeeping stays out of the spine."@en .
+
+cit:citedEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledBy a owl:ObjectProperty .
+
+<https://hiltonroscoe.com/ns/gufo/webidl#> a owl:NamedIndividual ;
+    cit:modeledEdition "Web IDL Living Standard, 7 December 2026, revision 99ebca57cfef5f0e751c4171e46bff011b52278d" .
+
+<https://hiltonroscoe.com/ns/gufo/dom#> a owl:NamedIndividual ;
+    cit:modeledEdition "DOM Standard Review Draft, 15 June 2020" .
+<https://hiltonroscoe.com/ns/gufo/html#> a owl:NamedIndividual ;
+    cit:modeledEdition "HTML5, W3C Recommendation, 28 October 2014" .
+
+webidl:refDOM a markup:ReferencedPublication ;
+    rdfs:label "[DOM]"@en ;
+    cit:citedEdition "DOM Living Standard" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/dom#> ;
+    rdfs:comment "T2. The living standard is not the review draft of 15 June 2020. Not an import. A platform object is not a DOM node."@en .
+
+webidl:refHTML a markup:ReferencedPublication ;
+    rdfs:label "[HTML]"@en ;
+    cit:citedEdition "HTML Living Standard" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/html#> ;
+    rdfs:comment "T2. The living standard is not HTML5 of 28 October 2014. Not an import. An interface is not an HTML element."@en .
+
+webidl:refECMA262 a markup:ReferencedPublication ;
+    rdfs:label "[ECMA-262]"@en ;
+    cit:citedEdition "ECMAScript Language Specification" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. The binding is not a class of that language."@en .
+
+webidl:refECMA402 a markup:ReferencedPublication ;
+    rdfs:label "[ECMA-402]"@en ;
+    cit:citedEdition "ECMAScript Internationalization API Specification" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+
+webidl:refIEEE754 a markup:ReferencedPublication ;
+    rdfs:label "[IEEE-754]"@en ;
+    cit:citedEdition "IEEE Standard for Floating-Point Arithmetic, 22 July 2019" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. Float and double stay Web IDL types."@en .
+
+webidl:refInfra a markup:ReferencedPublication ;
+    rdfs:label "[Infra]"@en ;
+    cit:citedEdition "Infra Living Standard" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No Infra list, map, or string class is declared in this namespace."@en .
+
+webidl:refPerl a markup:ReferencedPublication ;
+    rdfs:label "[PERLRE]"@en ;
+    cit:citedEdition "Perl regular expressions (Perl 5.8.8), February 2006" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. The identifier lexical rule is not a Perl class."@en .
